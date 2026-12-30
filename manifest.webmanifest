@@ -1,13 +1,13 @@
 {
-  "name": "GHASSAN WEBKIT",
+  "name": "GHASSAN WEBKIT PRO MAX",
   "short_name": "GHASSAN",
-  "description": "GHASSAN WEBKIT PS4 exploit host interface",
+  "description": "GHASSAN WEBKIT PRO MAX - PlayStation 4 exploit host",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#111827",
+  "background_color": "#071426",
+  "theme_color": "#071426",
   "icons": [
-    { "src": "./includes/assets/icons/favicon.ico", "sizes": "any", "type": "image/x-icon" }
+    { "src": "./branding/ghassan-favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
