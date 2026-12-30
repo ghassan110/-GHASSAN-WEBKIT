@@ -310,3 +310,93 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+
+/* Precision pass: center typography and align the HEN controls consistently. */
+#initial-screen .compatibilityMessage {
+  align-items: stretch !important;
+  justify-items: stretch !important;
+}
+#initial-screen .compatibilityMessage p {
+  text-align: center !important;
+  justify-content: center !important;
+  font-size: clamp(14px, 1.15vw, 17px) !important;
+  font-weight: 650 !important;
+  letter-spacing: .01em !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+#choosejb-initial {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 16px !important;
+}
+#choosejb-initial h3 {
+  width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere !important;
+}
+#choosejb-initial > div {
+  width: 100% !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  gap: 12px !important;
+}
+#choosejb-initial label {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 58px !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 10px !important;
+}
+#choosejb-initial label span {
+  display: block !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  letter-spacing: .01em !important;
+}
+#henSelection {
+  align-items: stretch !important;
+  justify-items: stretch !important;
+}
+#henSelection label {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#henSelection label span {
+  line-height: 1.25 !important;
+  text-align: center !important;
+}
+#state,
+#payloads-section-title,
+#successRate {
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere !important;
+}
+#exploit-status-panel > div:first-child {
+  flex-wrap: wrap !important;
+}
+@media (max-width: 900px) {
+  #choosejb-initial h3 { text-align: center !important; }
+  #choosejb-initial > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 520px) {
+  #choosejb-initial > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #choosejb-initial label {
+    min-height: 50px !important;
+    justify-content: center !important;
+  }
+  #henSelection { grid-template-columns: minmax(0, 1fr) !important; }
+}
