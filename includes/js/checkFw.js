@@ -21,6 +21,8 @@ function CheckFW() {
         updateHenFlavorVisibility(fwVersion);
         if (supported) {
             ui.ps4FwStatus.style.color = 'green';
+            ui.ps4FwStatus.classList.remove('status-unsupported');
+            ui.exploitChainLabel.classList.remove('status-unsupported');
 
             // Highlight the matching firmware family in the About popup
             var dotIndex = fwVersion.indexOf('.');
@@ -36,7 +38,9 @@ function CheckFW() {
             firstTimeExploitChain(fwVersion);
         } else {
             // Unsupported firmware
-            ui.ps4FwStatus.style.color = 'orange';
+            ui.ps4FwStatus.style.color = 'red';
+            ui.ps4FwStatus.classList.add('status-unsupported');
+            ui.exploitChainLabel.classList.add('status-unsupported');
             var layoutsEl = document.getElementById('layouts');
             var layoutEl = document.getElementById('layout');
             if (layoutsEl) toggleVisibility(layoutsEl.id, 0);
@@ -147,6 +151,8 @@ function CheckFW() {
         }
 
         if (ui.ps4FwStatus) {
+            ui.ps4FwStatus.classList.add('status-unsupported');
+            if (ui.exploitChainLabel) ui.exploitChainLabel.classList.add('status-unsupported');
             ui.ps4FwStatus.style.color = 'red';
             ui.ps4FwStatus.style.textAlign = 'center';
         }
