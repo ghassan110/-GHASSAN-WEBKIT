@@ -622,76 +622,6 @@ body {
 
 
 
-/* Premium motion pass: restrained PS4-style pulse and responsive control feedback. */
-@keyframes gw-activate-pulse {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    box-shadow: 0 0 0 0 rgba(22,136,232,0), 0 8px 24px rgba(0,0,0,.20);
-  }
-  50% {
-    transform: translateY(-2px) scale(1.012);
-    box-shadow: 0 0 0 7px rgba(22,136,232,.09), 0 12px 32px rgba(0,0,0,.28);
-  }
-}
-@keyframes gw-hen-selected {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(22,136,232,0); }
-  50% { box-shadow: 0 0 0 5px rgba(22,136,232,.10); }
-}
-#exploitRun {
-  position: relative !important;
-  transform-origin: center !important;
-  animation: gw-activate-pulse 2.4s ease-in-out infinite !important;
-  transition: transform .22s ease, filter .22s ease, box-shadow .22s ease !important;
-  will-change: transform, box-shadow;
-}
-#exploitRun:hover,
-#exploitRun:focus-visible {
-  animation-play-state: paused !important;
-  transform: translateY(-3px) scale(1.025) !important;
-  filter: brightness(1.12) !important;
-}
-#exploitRun:active {
-  animation: none !important;
-  transform: translateY(1px) scale(.985) !important;
-}
-#henSelection label,
-#choosejb-initial label {
-  position: relative !important;
-  transform: translateZ(0);
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, border-color .2s ease !important;
-}
-#henSelection label:hover,
-#choosejb-initial label:hover {
-  transform: translateY(-2px) !important;
-  filter: brightness(1.08) !important;
-}
-#henSelection label:has(input:checked),
-#choosejb-initial label:has(input:checked) {
-  animation: gw-hen-selected 2.8s ease-in-out infinite !important;
-  transform: translateY(-1px) !important;
-}
-#henSelection input[type="radio"],
-#choosejb-initial input[type="radio"] {
-  transition: transform .2s ease !important;
-}
-#henSelection label:has(input:checked) input[type="radio"],
-#choosejb-initial label:has(input:checked) input[type="radio"] {
-  transform: scale(1.12) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  #exploitRun,
-  #henSelection label:has(input:checked),
-  #choosejb-initial label:has(input:checked) {
-    animation: none !important;
-    will-change: auto !important;
-  }
-  #exploitRun,
-  #henSelection label,
-  #choosejb-initial label {
-    transition: none !important;
-  }
-}
-
 /* Small requested refinements only — preserve the existing classic layout. */
 #initial-screen .gw-masthead,
 #initial-screen .gw-main-logo {
@@ -732,21 +662,6 @@ body {
 }
 
 
-/* Activation view: replace the landing screen with the full-screen exploit workspace. */
-body.gw-exploit-active #initial-screen { display: none !important; }
-body.gw-exploit-active #exploit-main-screen {
-  display: flex !important; box-sizing: border-box !important;
-  width: 100% !important; min-height: 100vh !important; height: 100vh !important;
-  margin: 0 !important; overflow: auto !important;
-}
-body.gw-exploit-active #exploitContainer {
-  width: min(1320px, 100%) !important;
-  min-height: calc(100vh - 60px) !important; margin: auto !important;
-}
-body.gw-exploit-active .mainContainer { scroll-behavior: auto !important; }
-#initial-screen #pslogo { margin-top: 24px !important; }
-
-
 /* Final PS4 alignment: preserve the latest premium two-column design.
    Keep the activation control in the left column and lower it slightly
    so its visual center lines up with the HEN/firmware controls on the right. */
@@ -768,4 +683,15 @@ body.gw-exploit-active .mainContainer { scroll-behavior: auto !important; }
     margin: 22px auto 0 !important;
     transform: none !important;
   }
+}
+
+
+/* Lightweight PS4 final positioning: no continuous animations or blur effects. */
+#initial-screen #pslogo { margin-top: 38px !important; }
+#initial-screen #ps-logo-container { box-shadow: 0 0 0 5px rgba(76,201,190,.035), 0 8px 22px rgba(0,0,0,.22) !important; }
+@media (min-width: 901px) {
+  #initial-screen #pslogo { grid-column: 1 !important; grid-row: 2 !important; justify-self: center !important; align-self: center !important; transform: translateY(20px) !important; }
+}
+@media (max-width: 900px) {
+  #initial-screen #pslogo { grid-column: 1 !important; justify-self: center !important; margin-top: 30px !important; transform: none !important; }
 }
