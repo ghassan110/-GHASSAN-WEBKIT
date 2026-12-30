@@ -103,17 +103,19 @@ function applyLanguage(lang) {
     var supported = isFirmwareSupported(ps4Fw);
 
     if (ps4Fw === undefined) {
-        if (strings.notPs4 && strings.notPs4.length > 0) {
-            ui.ps4FwStatus.textContent = strings.notPs4 + user.platform;
-        }
-    } else if (supported) {
-        if (strings.ps4FwCompatible && strings.ps4FwCompatible.length > 0) {
-            ui.ps4FwStatus.textContent = strings.ps4FwCompatible.replace('{ps4fw}', ps4Fw);
-        }
+        ui.ps4FwStatus.textContent = 'You are not on a PS4 | Your platform: ' + (user.platform || 'Unknown');
+        ui.ps4FwStatus.classList.remove('status-supported');
+        ui.ps4FwStatus.classList.add('status-unsupported');
+        ui.ps4FwStatus.style.color = '#fecaca';
+        ui.ps4FwStatus.style.background = 'rgba(220, 38, 38, .16)';
+        ui.ps4FwStatus.style.border = '1px solid rgba(239, 68, 68, .95)';
     } else {
-        if (strings.ps4FwIncompatible && strings.ps4FwIncompatible.length > 0) {
-            ui.ps4FwStatus.textContent = strings.ps4FwIncompatible.replace('{ps4fw}', ps4Fw);
-        }
+        ui.ps4FwStatus.textContent = 'You are on a PS4 | Your firmware: ' + ps4Fw + (supported ? ' | Supported' : ' | Not supported');
+        ui.ps4FwStatus.classList.toggle('status-supported', !!supported);
+        ui.ps4FwStatus.classList.toggle('status-unsupported', !supported);
+        ui.ps4FwStatus.style.color = supported ? '#bbf7d0' : '#fecaca';
+        ui.ps4FwStatus.style.background = supported ? 'rgba(22, 163, 74, .16)' : 'rgba(220, 38, 38, .16)';
+        ui.ps4FwStatus.style.border = supported ? '1px solid rgba(34, 197, 94, .95)' : '1px solid rgba(239, 68, 68, .95)';
     }
 
     // Main Screen Elements
