@@ -972,8 +972,12 @@ html {
 }
 /* 2. Mobile configuration (Screens smaller than 768px) */
 @media (max-width: 727px) {
-    #exploit-status-panel, #initial-screen {
-        display: none !important; /* Completely hide exploit console on mobile */
+    #initial-screen {
+        display: none !important;
+    }
+    #exploit-status-panel {
+        display: flex !important; /* Keep Exploit status visible on mobile */
+        min-height: 0;
     }
     
     #payloadsSection {
