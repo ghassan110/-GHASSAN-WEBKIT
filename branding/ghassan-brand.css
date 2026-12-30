@@ -450,3 +450,48 @@ html[dir="rtl"] #ghassan-brand {
   .gw-masthead { margin-bottom: 16px; padding: 6px 8px; border-radius: 10px; }
   .gw-main-logo { max-height: 78px; }
 }
+
+
+/* Final requested home-screen refinements */
+#initial-screen .compatibilityMessage {
+  width: min(860px, 98%) !important;
+  gap: 12px !important;
+  margin: 18px auto 24px !important;
+}
+#initial-screen .compatibilityMessage p {
+  min-height: 76px !important;
+  padding: 16px 18px !important;
+  font-size: clamp(18px, 3vw, 24px) !important;
+  line-height: 1.35 !important;
+  border-width: 2px !important;
+  color: #55f28b !important;
+  border-color: rgba(48,220,126,.72) !important;
+  background: linear-gradient(135deg, rgba(5,65,42,.96), rgba(7,36,36,.98)) !important;
+}
+#initial-screen .compatibilityMessage p.status-unsupported {
+  color: #ff4058 !important;
+  border-color: rgba(255,64,88,.9) !important;
+  background: linear-gradient(135deg, rgba(82,12,29,.97), rgba(42,10,24,.98)) !important;
+  box-shadow: 0 0 22px rgba(255,55,80,.18) !important;
+}
+#ghassan-brand {
+  font-size: 12px !important;
+  letter-spacing: .1em !important;
+  padding: 9px 15px !important;
+}
+@media (max-width: 620px) {
+  #initial-screen .compatibilityMessage {
+    grid-template-columns: 1fr !important;
+    gap: 9px !important;
+    margin: 14px auto 18px !important;
+  }
+  #initial-screen .compatibilityMessage p {
+    min-height: 62px !important;
+    padding: 13px 12px !important;
+    font-size: 18px !important;
+  }
+  #ghassan-brand {
+    font-size: 10px !important;
+    padding: 8px 11px !important;
+  }
+}
