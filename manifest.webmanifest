@@ -1,7 +1,7 @@
 {
-  "name": "GHASSAN WEBKIT PRO MAX",
-  "short_name": "GHASSAN",
-  "description": "GHASSAN WEBKIT PRO MAX - PlayStation 4 exploit host",
+  "name": "GHASSAN WEBKIT",
+  "short_name": "GHASSAN WEBKIT",
+  "description": "GHASSAN WEBKIT - PlayStation 4 exploit host",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
