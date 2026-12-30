@@ -730,3 +730,18 @@ body {
     max-width: 86px !important; max-height: 86px !important;
   }
 }
+
+
+/* Activation view: replace the landing screen with the full-screen exploit workspace. */
+body.gw-exploit-active #initial-screen { display: none !important; }
+body.gw-exploit-active #exploit-main-screen {
+  display: flex !important; box-sizing: border-box !important;
+  width: 100% !important; min-height: 100vh !important; height: 100vh !important;
+  margin: 0 !important; overflow: auto !important;
+}
+body.gw-exploit-active #exploitContainer {
+  width: min(1320px, 100%) !important;
+  min-height: calc(100vh - 60px) !important; margin: auto !important;
+}
+body.gw-exploit-active .mainContainer { scroll-behavior: auto !important; }
+#initial-screen #pslogo { margin-top: 24px !important; }
