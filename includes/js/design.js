@@ -52,15 +52,15 @@ function loadLayout() {
 }
 
 function loadTheme() {
-    var savedColor = storage.getString('color', 'default');
+    var savedColor = storage.getString('color', 'ps4');
 
     // Find the radio button matching the saved theme
     var radioElement = document.querySelector('input[name="colorTheme"][value="' + savedColor + '"]');
 
     // Fallback if the saved theme doesn't exist or is invalid
     if (!radioElement) {
-        savedColor = 'default';
-        radioElement = document.querySelector('input[name="colorTheme"][value="default"]');
+        savedColor = 'ps4';
+        radioElement = document.querySelector('input[name="colorTheme"][value="ps4"]');
         storage.set('color', 'default');
         setTheme(savedColor);
     }
