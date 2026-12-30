@@ -285,69 +285,147 @@ html[dir="rtl"] #ghassan-brand {
 /* Keep original control visibility, IDs, handlers, and exploit flow unchanged. */
 
 
-/* PRO MAX identity and clearer firmware/platform status */
-#pslogo {
+
+
+/* GHASSAN WEBKIT PRO MAX — redesigned home composition */
+#initial-screen {
+  min-height: 100vh !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  padding: 112px 18px 76px !important;
+  overflow: hidden;
+}
+.gw-masthead {
+  width: min(850px, 94%);
+  margin: 0 auto 24px;
+  padding: 12px 22px 14px;
+  text-align: center;
+  border: 1px solid rgba(59,156,255,.55);
+  border-radius: 22px;
+  background: linear-gradient(130deg, rgba(7,19,39,.97), rgba(12,37,68,.92) 55%, rgba(23,20,54,.95));
+  box-shadow: 0 0 34px rgba(20,117,255,.2), inset 0 1px rgba(255,255,255,.07);
   position: relative;
-  overflow: visible;
 }
-#pslogo::before {
-  content: "GHASSAN WEBKIT";
-  display: block;
-  margin: 0 auto 12px;
-  padding: 9px 18px;
-  width: max-content;
-  max-width: 90vw;
-  border: 1px solid rgba(68,169,255,.55);
-  border-radius: 14px;
-  background: linear-gradient(120deg, rgba(8,24,48,.98), rgba(13,48,82,.94));
-  color: #eaf7ff;
-  font-size: clamp(19px, 3vw, 27px);
-  font-weight: 900;
-  letter-spacing: .08em;
-  text-shadow: 0 0 14px rgba(46,153,255,.65);
-  box-shadow: 0 0 24px rgba(35,140,255,.18);
+.gw-masthead::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(100deg, #168dff, #53e7ff, #8a5cff, #e8bd42);
+  opacity: .24;
+  filter: blur(13px);
+  z-index: -1;
 }
-#pslogo::after {
-  content: "PRO MAX  •  PS4 EXPLOIT HOST";
+.gw-main-logo {
   display: block;
-  margin: 10px auto 0;
-  color: #f6cf54;
+  width: min(620px, 100%);
+  max-height: 142px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.gw-masthead-subtitle {
+  margin-top: 5px;
+  color: #9ddcff;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .16em;
+  font-weight: 900;
+  letter-spacing: .24em;
+}
+#pslogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 4px auto 0;
+}
+#pslogo::before, #pslogo::after { content: none !important; display: none !important; }
+#ps-logo-container {
+  width: 148px;
+  height: 148px;
+  border-radius: 50% !important;
+  border: 2px solid rgba(56,166,255,.72);
+  background: radial-gradient(circle at 35% 25%, #1c4b79, #08172c 72%) !important;
+  box-shadow: 0 0 0 9px rgba(34,130,255,.07), 0 0 42px rgba(20,126,255,.24);
+}
+#ps-logo { fill: #72caff !important; }
+#click-to-start-text {
+  margin-top: 13px !important;
+  color: #eaf6ff !important;
+  font-size: clamp(17px, 2.5vw, 21px) !important;
+  font-weight: 800 !important;
 }
 .compatibilityMessage {
-  width: min(620px, calc(100% - 20px));
-  margin: 12px auto 4px;
-  padding: 13px 18px;
-  border: 1px solid rgba(76,201,190,.28);
-  border-radius: 16px;
-  background: rgba(7,19,34,.86);
-  box-shadow: 0 10px 30px rgba(0,0,0,.22);
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 12px;
+  width: min(780px, 96%);
+  margin: 18px auto 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .compatibilityMessage p {
-  margin: 5px 0 !important;
-  font-size: clamp(16px, 2.5vw, 20px) !important;
-  line-height: 1.5 !important;
-  font-weight: 800 !important;
-  color: #35e879 !important;
-  text-shadow: 0 0 12px rgba(53,232,121,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 66px;
+  margin: 0 !important;
+  padding: 12px 16px;
+  border: 1px solid rgba(48,220,126,.5);
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(5,55,37,.9), rgba(7,30,34,.95));
+  color: #55f28b !important;
+  font-size: clamp(17px, 2.5vw, 22px) !important;
+  font-weight: 900 !important;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2), 0 0 18px rgba(32,220,120,.09);
 }
 .compatibilityMessage p.status-unsupported {
-  color: #ff4d5e !important;
-  text-shadow: 0 0 12px rgba(255,77,94,.3);
-  border-color: rgba(255,77,94,.4) !important;
+  border-color: rgba(255,65,85,.7) !important;
+  background: linear-gradient(135deg, rgba(73,12,27,.94), rgba(35,13,29,.96)) !important;
+  color: #ff5268 !important;
+  box-shadow: 0 0 20px rgba(255,55,80,.13) !important;
 }
+#choosejb-initial {
+  margin-top: 8px !important;
+  width: min(760px, 96%);
+  padding: 24px !important;
+  border: 1px solid rgba(55,158,255,.4) !important;
+  background: linear-gradient(145deg, rgba(11,24,46,.97), rgba(14,29,50,.95)) !important;
+}
+#choosejb-initial h3 {
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  color: #d9efff !important;
+}
+#choosejb-initial label {
+  min-height: 58px;
+  justify-content: center;
+  padding: 12px 20px !important;
+  background: linear-gradient(135deg, rgba(21,48,79,.95), rgba(13,27,48,.95)) !important;
+  border-color: rgba(64,157,255,.35) !important;
+}
+#choosejb-initial label:has(input:checked) {
+  border-color: #f3c94e !important;
+  box-shadow: 0 0 18px rgba(243,201,78,.18);
+}
+#choosejb-initial input[type="radio"] { accent-color: #f3c94e !important; }
+#scrollDown { bottom: 16px !important; color: #6fcaff; }
 #ghassan-brand {
-  border-color: rgba(245,201,66,.55) !important;
-  background: linear-gradient(120deg, rgba(7,15,27,.96), rgba(21,30,52,.96)) !important;
+  border-color: rgba(245,201,66,.6) !important;
+  background: rgba(5,14,29,.96) !important;
   color: #f6d45f !important;
-  letter-spacing: .1em !important;
-  box-shadow: 0 0 20px rgba(35,140,255,.2), 0 5px 22px rgba(0,0,0,.3) !important;
 }
 @media (max-width: 620px) {
-  #pslogo::before { font-size: 18px; padding: 8px 12px; }
-  #pslogo::after { font-size: 9px; }
-  .compatibilityMessage { padding: 10px 12px; }
+  #initial-screen { padding: 88px 12px 58px !important; }
+  .gw-masthead { margin-bottom: 18px; padding: 8px 12px 10px; border-radius: 16px; }
+  .gw-main-logo { max-height: 100px; }
+  .gw-masthead-subtitle { font-size: 8px; letter-spacing: .13em; }
+  #ps-logo-container { width: 122px; height: 122px; }
+  .compatibilityMessage { grid-template-columns: 1fr; gap: 8px; margin: 14px auto 16px; }
+  .compatibilityMessage p { min-height: 52px; font-size: 16px !important; }
+  #choosejb-initial { padding: 16px !important; }
 }
