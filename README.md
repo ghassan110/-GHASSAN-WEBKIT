@@ -1,10 +1,12 @@
 <div align="center">
 
-# WebKitty
+# GHASSAN WEBKIT
 
 <img src="includes/assets/icons/webkitty.svg" width="220" alt="WebKitty Logo">
 
-**A modular collection of WebKit-based exploit chains for the PlayStation 4.**
+**A community-maintained PlayStation 4 WebKit exploit host, customized as GHASSAN WEBKIT.**
+
+[🌐 Open GHASSAN WEBKIT](https://ghassan110.github.io/-GHASSAN-WEBKIT/) · [GitHub Repository](https://github.com/ghassan110/-GHASSAN-WEBKIT)
 
 *(Formerly known as PSFree Enhanced)*
 
@@ -12,7 +14,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/issues)
 [![GitHub stars](https://img.shields.io/github/stars/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/stargazers)
 
-[Features](#features) • [Firmware Compatibility](#supported-by-this-repository) • [Deployment](#deployment--hosting) • [Screenshots](#screenshots) • [Contributing](#contribution) • [Credits](#credits)
+[Website](https://ghassan110.github.io/-GHASSAN-WEBKIT/) • [Features](#features) • [Firmware Compatibility](#supported-by-this-repository) • [Deployment](#deployment--hosting) • [Screenshots](#screenshots) • [Contributing](#contribution) • [Credits](#credits)
 
 </div>
 
