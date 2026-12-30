@@ -429,3 +429,24 @@ html[dir="rtl"] #ghassan-brand {
   .compatibilityMessage p { min-height: 52px; font-size: 16px !important; }
   #choosejb-initial { padding: 16px !important; }
 }
+
+
+/* Classic GHASSAN WEBKIT banner */
+.gw-masthead {
+  width: min(720px, 94%);
+  margin: 0 auto 22px;
+  padding: 8px 12px;
+  border: 1px solid rgba(130, 170, 190, .24);
+  border-radius: 12px;
+  background: rgba(7, 15, 27, .72);
+  box-shadow: none;
+}
+.gw-masthead::before { display: none !important; }
+.gw-main-logo {
+  width: min(560px, 100%);
+  max-height: 112px;
+}
+@media (max-width: 620px) {
+  .gw-masthead { margin-bottom: 16px; padding: 6px 8px; border-radius: 10px; }
+  .gw-main-logo { max-height: 78px; }
+}
