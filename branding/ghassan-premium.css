@@ -690,7 +690,7 @@ body {
 #initial-screen #pslogo { margin-top: 38px !important; }
 #initial-screen #ps-logo-container { box-shadow: 0 0 0 5px rgba(76,201,190,.035), 0 8px 22px rgba(0,0,0,.22) !important; }
 @media (min-width: 901px) {
-  #initial-screen #pslogo { grid-column: 1 !important; grid-row: 2 !important; justify-self: center !important; align-self: center !important; transform: translateY(20px) !important; }
+  #initial-screen #pslogo { grid-column: 1 !important; grid-row: 2 !important; justify-self: center !important; align-self: center !important; transform: translateY(40px) !important; }
 }
 @media (max-width: 900px) {
   #initial-screen #pslogo { grid-column: 1 !important; justify-self: center !important; margin-top: 30px !important; transform: none !important; }
