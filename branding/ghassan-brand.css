@@ -283,3 +283,71 @@ html[dir="rtl"] #ghassan-brand {
 }
 
 /* Keep original control visibility, IDs, handlers, and exploit flow unchanged. */
+
+
+/* PRO MAX identity and clearer firmware/platform status */
+#pslogo {
+  position: relative;
+  overflow: visible;
+}
+#pslogo::before {
+  content: "GHASSAN WEBKIT";
+  display: block;
+  margin: 0 auto 12px;
+  padding: 9px 18px;
+  width: max-content;
+  max-width: 90vw;
+  border: 1px solid rgba(68,169,255,.55);
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(8,24,48,.98), rgba(13,48,82,.94));
+  color: #eaf7ff;
+  font-size: clamp(19px, 3vw, 27px);
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-shadow: 0 0 14px rgba(46,153,255,.65);
+  box-shadow: 0 0 24px rgba(35,140,255,.18);
+}
+#pslogo::after {
+  content: "PRO MAX  •  PS4 EXPLOIT HOST";
+  display: block;
+  margin: 10px auto 0;
+  color: #f6cf54;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.compatibilityMessage {
+  width: min(620px, calc(100% - 20px));
+  margin: 12px auto 4px;
+  padding: 13px 18px;
+  border: 1px solid rgba(76,201,190,.28);
+  border-radius: 16px;
+  background: rgba(7,19,34,.86);
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+  text-align: center;
+}
+.compatibilityMessage p {
+  margin: 5px 0 !important;
+  font-size: clamp(16px, 2.5vw, 20px) !important;
+  line-height: 1.5 !important;
+  font-weight: 800 !important;
+  color: #35e879 !important;
+  text-shadow: 0 0 12px rgba(53,232,121,.2);
+}
+.compatibilityMessage p.status-unsupported {
+  color: #ff4d5e !important;
+  text-shadow: 0 0 12px rgba(255,77,94,.3);
+  border-color: rgba(255,77,94,.4) !important;
+}
+#ghassan-brand {
+  border-color: rgba(245,201,66,.55) !important;
+  background: linear-gradient(120deg, rgba(7,15,27,.96), rgba(21,30,52,.96)) !important;
+  color: #f6d45f !important;
+  letter-spacing: .1em !important;
+  box-shadow: 0 0 20px rgba(35,140,255,.2), 0 5px 22px rgba(0,0,0,.3) !important;
+}
+@media (max-width: 620px) {
+  #pslogo::before { font-size: 18px; padding: 8px 12px; }
+  #pslogo::after { font-size: 9px; }
+  .compatibilityMessage { padding: 10px 12px; }
+}
