@@ -790,9 +790,13 @@
                         <p id="compactTheme">Compact</p>
                     </label>
                 </div>
-                <!-- GHASSAN WEBKIT alternate color themes; PS4 is the default style. -->
+                <!-- PS4 is the primary appearance; the other three are optional. -->
                 <h3 class="text-lg font-semibold mb-2" id="themeWord">Appearance</h3>
                 <div class="radio-group grid grid-cols-1 gap-2" id="colors">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="ps4" onchange="setTheme(this.value);">
+                        <p id="ps4Color">PlayStation 4 (Default)</p>
+                    </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="green" onchange="setTheme(this.value);">
                         <p id="greenColor">Green Matrix</p>
