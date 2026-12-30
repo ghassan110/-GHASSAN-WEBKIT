@@ -878,3 +878,41 @@ body {
   outline: 2px solid #f5c542 !important;
   outline-offset: 3px !important;
 }
+
+
+/* Gold selected indicator for all HEN flavor choices on the home screen
+   and the exploit screen: GoldHEN, PS4HEN, and neXHEN. */
+#choosejb-initial input[type="radio"][name="hen"],
+#choosejb-exploit input[type="radio"][name="hen2"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  border: 2px solid #d8e0ec !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#choosejb-initial input[type="radio"][name="hen"]:checked,
+#choosejb-exploit input[type="radio"][name="hen2"]:checked {
+  border-color: #f5c542 !important;
+  background: radial-gradient(circle, #f5c542 0 45%, transparent 49%) !important;
+  box-shadow: 0 0 7px rgba(245,197,66,.55) !important;
+}
+#choosejb-initial input[type="radio"][name="hen"]:focus,
+#choosejb-exploit input[type="radio"][name="hen2"]:focus {
+  outline: 2px solid #f5c542 !important;
+  outline-offset: 3px !important;
+}
+
+/* White framed Close buttons across every popup window. */
+#close-about,
+#close-settings,
+#close-theme,
+#close-fanChoose {
+  border: 2px solid #fff !important;
+  color: #fff !important;
+  box-sizing: border-box !important;
+}
