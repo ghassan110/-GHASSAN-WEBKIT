@@ -1,18 +1,26 @@
 // DOM event listeners and popup toggle functions.
 
-// Keep the initial screen in place after activation; do not auto-scroll to the status panel.\n\n// Switch to the full-screen exploit workspace without scrolling the page.
-function showExploitWorkspace() {
-    document.body.classList.add('gw-exploit-active');
-    if (ui.mainContainer) ui.mainContainer.scrollTop = 0;
-    if (ui.initialScreen) ui.initialScreen.setAttribute('aria-hidden', 'true');
-    if (ui.exploitScreen) ui.exploitScreen.setAttribute('aria-hidden', 'false');
-}
+// Scroll snap (PS4 only)
+ui.mainContainer.addEventListener('scroll', function () {
+    if (!isPS4Console() || !ui.initialScreen) return;
 
+    if (ui.mainContainer.scrollTop > lastScrollY) {
+        if (lastSection !== 'exploit') {
+            document.getElementById('exploitContainer').scrollIntoView({ block: 'end' });
+            lastSection = 'exploit';
+        }
+    } else if (ui.mainContainer.scrollTop < lastScrollY) {
+        if (lastSection !== 'initial') {
+            ui.initialScreen.scrollIntoView({ block: 'end' });
+            lastSection = 'initial';
+        }
+    }
+    lastScrollY = ui.mainContainer.scrollTop;
+});
 // Jailbreak launch
 ui.exploitRunBtn.addEventListener('click', function () {
     if (user.blockJailbreak) return;
     user.blockJailbreak = true;
-    showExploitWorkspace();
     chooseHEN();
     jailbreak();
 });
