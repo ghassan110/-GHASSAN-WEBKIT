@@ -502,3 +502,30 @@ html[dir="rtl"] #ghassan-brand {
 #initial-screen .compatibilityMessage:has(#exploitChainLabel[hidden]) { grid-template-columns:1fr !important; }
 #initial-screen .compatibilityMessage #PS4FW { width:100%; text-align:center !important; }
 #initial-screen .compatibilityMessage #exploitChainLabel[hidden] { display:none !important; }
+
+
+/* Final mobile fix: remove the gold floating site badge and center a single status. */
+#ghassan-brand,
+body #ghassan-brand {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#initial-screen .compatibilityMessage.gw-single-status {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center !important;
+  width: min(620px, 92%) !important;
+}
+#initial-screen .compatibilityMessage.gw-single-status #PS4FW {
+  display: block !important;
+  width: 100% !important;
+  grid-column: 1 !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#initial-screen .compatibilityMessage.gw-single-status #exploitChainLabel {
+  display: none !important;
+}
