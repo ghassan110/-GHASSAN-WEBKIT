@@ -21,7 +21,6 @@ ui.mainContainer.addEventListener('scroll', function () {
 ui.exploitRunBtn.addEventListener('click', function () {
     if (user.blockJailbreak) return;
     user.blockJailbreak = true;
-    if (ui.exploitScreen) ui.exploitScreen.scrollIntoView({ block: 'end' });
     chooseHEN();
     jailbreak();
 });
