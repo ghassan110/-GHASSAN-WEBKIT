@@ -849,3 +849,32 @@ body {
   border: 2px solid #fff !important;
   box-sizing: border-box !important;
 }
+
+
+/* Gold selected-state dot for every GoldHEN version and Exploit Chain radio. */
+#settings-popup #chooseGoldHEN input[type="radio"],
+#settings-popup #chooseExploitChain input[type="radio"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  margin: 0 9px 0 0 !important;
+  border: 2px solid #d8e0ec !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+}
+#settings-popup #chooseGoldHEN input[type="radio"]:checked,
+#settings-popup #chooseExploitChain input[type="radio"]:checked {
+  border-color: #f5c542 !important;
+  background: radial-gradient(circle, #f5c542 0 45%, transparent 49%) !important;
+  box-shadow: 0 0 7px rgba(245,197,66,.55) !important;
+}
+#settings-popup #chooseGoldHEN input[type="radio"]:focus,
+#settings-popup #chooseExploitChain input[type="radio"]:focus {
+  outline: 2px solid #f5c542 !important;
+  outline-offset: 3px !important;
+}
