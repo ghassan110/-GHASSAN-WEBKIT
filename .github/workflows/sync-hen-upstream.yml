@@ -1,0 +1,57 @@
+name: Sync HEN payloads from ArabPixel
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-hen-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync-hen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GHASSAN WEBKIT
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch original ArabPixel repository
+        run: |
+          git remote add upstream https://github.com/ArabPixel/WebKitty.git
+          git fetch --no-tags upstream main
+
+      - name: Copy only HEN files from upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp_dir="$(mktemp -d)"
+          git archive FETCH_HEAD includes/js/HENs.js includes/payloads/HEN | tar -x -C "$temp_dir"
+
+          test -s "$temp_dir/includes/js/HENs.js"
+          test -d "$temp_dir/includes/payloads/HEN"
+
+          cp "$temp_dir/includes/js/HENs.js" includes/js/HENs.js
+          mkdir -p includes/payloads/HEN
+          rsync -a --delete "$temp_dir/includes/payloads/HEN/" includes/payloads/HEN/
+
+          rm -rf "$temp_dir"
+
+      - name: Commit HEN updates only
+        run: |
+          set -euo pipefail
+          git add -- includes/js/HENs.js includes/payloads/HEN/
+          if git diff --cached --quiet; then
+            echo "HEN files are already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync HEN payloads from ArabPixel"
+          git push origin HEAD:main
