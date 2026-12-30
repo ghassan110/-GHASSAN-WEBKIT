@@ -1,0 +1,6 @@
+/* GHASSAN WEBKIT — Green Matrix theme */
+#ps-logo { fill:#39ff14 !important; }
+#exploitRun, #choosejb-initial label:has(input:checked) { background:#14532d !important; border-color:#39ff14 !important; }
+#choosejb-initial input[type="radio"], #henSelection input[type="radio"] { accent-color:#39ff14 !important; }
+.fwSelected, .tabs button[aria-selected="true"] { background:rgba(57,255,20,.16) !important; color:#7cff65 !important; border-color:#39ff14 !important; }
+#initial-screen header button:hover, #updateCache:hover { border-color:#39ff14 !important; }

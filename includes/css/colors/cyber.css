@@ -1,0 +1,6 @@
+/* GHASSAN WEBKIT — Cyber Purple theme */
+#ps-logo { fill:#a78bfa !important; }
+#exploitRun { background:linear-gradient(100deg,#5b21b6,#312e81) !important; border-color:#a78bfa !important; }
+#choosejb-initial input[type="radio"], #henSelection input[type="radio"] { accent-color:#a78bfa !important; }
+#choosejb-initial label:has(input:checked), .fwSelected, .tabs button[aria-selected="true"] { background:rgba(124,58,237,.2) !important; color:#c4b5fd !important; border-color:#a78bfa !important; }
+#initial-screen header button:hover, #updateCache:hover { border-color:#a78bfa !important; }
