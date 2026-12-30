@@ -917,3 +917,83 @@ body {
   color: #fff !important;
   box-sizing: border-box !important;
 }
+
+
+/* WebKitty execution view restoration — scoped to the exploit screen only.
+   Keep the GHASSAN home screen, gold theme, selectors and exploit logic unchanged. */
+#exploit-main-screen {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  padding: 0 !important;
+}
+#exploitContainer {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  padding: 16px !important;
+  margin: 0 !important;
+}
+#exploit-status-panel,
+#payloadsSection {
+  box-sizing: border-box !important;
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+#exploit-status-panel {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#DebugConsole {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: auto !important;
+}
+#payloadsSection {
+  display: flex !important;
+  flex-direction: column !important;
+}
+@media (max-width: 708px) {
+  #exploit-main-screen {
+    height: auto !important;
+    min-height: 100vh !important;
+    padding: 0 !important;
+  }
+  #exploitContainer {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  #exploit-status-panel,
+  #payloadsSection {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #DebugConsole {
+    flex: 0 0 auto !important;
+    min-height: 190px !important;
+    max-height: 42vh !important;
+  }
+}
