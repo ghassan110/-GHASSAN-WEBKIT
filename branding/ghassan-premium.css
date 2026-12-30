@@ -594,3 +594,28 @@ body {
     min-height: 500px !important;
   }
 }
+
+
+/* Final control alignment: large activation button matches the HEN selector width. */
+#exploit-status-panel { align-items: stretch !important; }
+#henSelection, #exploitActions {
+  box-sizing: border-box !important; width: 100% !important; max-width: none !important;
+  margin-left: 0 !important; margin-right: 0 !important;
+}
+#henSelection { gap: 10px !important; margin-bottom: 18px !important; }
+#henSelection label { min-height: 54px !important; }
+#exploitActions {
+  display: flex !important; flex-direction: column !important;
+  align-items: stretch !important; gap: 10px !important;
+}
+#exploitRun {
+  box-sizing: border-box !important; display: flex !important; width: 100% !important;
+  min-height: 82px !important; padding: 20px 24px !important;
+  font-size: clamp(18px, 1.7vw, 22px) !important; line-height: 1.25 !important;
+  border-radius: 15px !important;
+}
+#exploitRun svg { width: 32px !important; height: 32px !important; }
+#state, #successRate { width: 100% !important; text-align: center !important; }
+@media (max-width: 520px) {
+  #exploitRun { min-height: 70px !important; padding: 16px !important; font-size: 18px !important; }
+}
