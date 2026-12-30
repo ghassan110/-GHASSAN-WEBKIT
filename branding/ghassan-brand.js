@@ -1,14 +1,9 @@
-/* GHASSAN WEBKIT visual cleanup; exploit routines are not modified. */
+/* GHASSAN WEBKIT compatibility helper.
+   One initial pass and a narrowly-scoped observer; never scan the full page. */
 (function () {
   function cleanBrand() {
-    document.querySelectorAll('#ghassan-brand').forEach(function (el) { el.remove(); });
-    // Also remove a late-injected copy if the page adds it after startup.
-    document.querySelectorAll('body *').forEach(function (el) {
-      if (el.children.length === 0 && el.textContent.trim() === 'GHASSAN WEBKIT' &&
-          el.getBoundingClientRect().bottom > window.innerHeight - 90) {
-        el.remove();
-      }
-    });
+    var nodes = document.querySelectorAll('#ghassan-brand');
+    for (var i = 0; i < nodes.length; i++) nodes[i].remove();
   }
 
   function updateCompatibility() {
@@ -16,6 +11,7 @@
     var fw = document.getElementById('PS4FW');
     var chain = document.getElementById('exploitChainLabel');
     if (!box || !chain) return;
+
     var value = chain.textContent.trim();
     var empty = !value || value === '-';
     chain.hidden = empty;
@@ -34,6 +30,7 @@
         fw.style.removeProperty('grid-column');
       }
     }
+
     var unsupported = /not on a ps4|unsupported|not supported|not compatible|غير مدعوم|غير متوافق|linux|android|windows|macos|ios|unknown platform|playstation 5/i.test(
       (fw ? fw.textContent : '') + ' ' + value
     );
@@ -45,11 +42,11 @@
   function init() {
     cleanBrand();
     updateCompatibility();
-    var observer = new MutationObserver(function () {
-      cleanBrand();
-      updateCompatibility();
-    });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    var chain = document.getElementById('exploitChainLabel');
+    if (chain && window.MutationObserver) {
+      var observer = new MutationObserver(updateCompatibility);
+      observer.observe(chain, { childList: true, characterData: true, subtree: true });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
