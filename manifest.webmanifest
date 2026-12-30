@@ -1,0 +1,13 @@
+{
+  "name": "GHASSAN WEBKIT",
+  "short_name": "GHASSAN",
+  "description": "GHASSAN WEBKIT PS4 exploit host interface",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": [
+    { "src": "./includes/assets/icons/favicon.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}
