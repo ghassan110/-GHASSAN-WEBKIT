@@ -400,3 +400,197 @@
   }
   #henSelection { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+
+/* Whole-site sizing pass: consistent viewport flow, centered content and panel proportions. */
+html, body {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 100% !important;
+}
+body {
+  overflow: hidden !important;
+}
+.mainContainer {
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+}
+#initial-screen {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: max(100vh, 680px) !important;
+  height: auto !important;
+}
+#exploit-main-screen {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  height: auto !important;
+  padding: clamp(22px, 3.2vw, 48px) clamp(14px, 3.5vw, 56px) 64px !important;
+}
+#exploitContainer {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: clamp(14px, 1.8vw, 24px) !important;
+  width: min(1320px, 100%) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+}
+#exploit-status-panel,
+#payloadsSection {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: clamp(460px, 66vh, 720px) !important;
+  margin: 0 !important;
+  padding: clamp(16px, 2vw, 26px) !important;
+  overflow: hidden !important;
+}
+#exploit-status-panel {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#DebugConsole {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: clamp(190px, 30vh, 320px) !important;
+  max-height: 42vh !important;
+}
+#payloadsSection {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+#payloadsSection > * {
+  max-width: 100% !important;
+}
+#payloadsSection .tabs {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#payloadsSection .tabs ul,
+#default-tab {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+#payloadsSection .tabs li,
+#default-tabs li {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+#payloadsSection button,
+#payloadsSection input,
+#payloadsSection select,
+#payloadsSection textarea {
+  max-width: 100% !important;
+}
+#listfw {
+  justify-content: center !important;
+  gap: 4px 0 !important;
+}
+#listfw > * {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#exploitActions {
+  flex: 0 0 auto !important;
+  margin-top: 14px !important;
+}
+#henSelection {
+  flex: 0 0 auto !important;
+}
+#settings-popup,
+#about-popup,
+#theme-popup {
+  box-sizing: border-box !important;
+  width: min(620px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100vh - 28px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+@media (max-width: 900px) {
+  #initial-screen {
+    min-height: 100vh !important;
+  }
+  #exploit-main-screen {
+    padding: 18px 14px 42px !important;
+  }
+  #exploitContainer {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: min(720px, 100%) !important;
+    gap: 14px !important;
+  }
+  #exploit-status-panel,
+  #payloadsSection {
+    min-height: 0 !important;
+  }
+  #DebugConsole {
+    min-height: 190px !important;
+    max-height: 38vh !important;
+  }
+}
+@media (max-width: 520px) {
+  .mainContainer {
+    -webkit-overflow-scrolling: touch;
+  }
+  #exploit-main-screen {
+    padding: 12px 9px 30px !important;
+  }
+  #exploitContainer {
+    gap: 11px !important;
+  }
+  #exploit-status-panel,
+  #payloadsSection {
+    padding: 13px !important;
+    border-radius: 14px !important;
+  }
+  #exploit-status-panel > div:first-child {
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  #DebugConsole {
+    min-height: 170px !important;
+    max-height: 34vh !important;
+    padding: 11px !important;
+  }
+  #payloadsSection .tabs ul,
+  #default-tab {
+    gap: 5px !important;
+  }
+  #payloadsSection .tabs button {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 12px !important;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  #initial-screen {
+    padding-top: 92px !important;
+    padding-bottom: 28px !important;
+    min-height: 700px !important;
+  }
+  #ps-logo-container {
+    width: 142px !important;
+    height: 142px !important;
+  }
+  #exploit-status-panel,
+  #payloadsSection {
+    min-height: 500px !important;
+  }
+}
