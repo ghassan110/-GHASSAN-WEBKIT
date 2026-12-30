@@ -924,3 +924,33 @@ body {
 #theme-popup input[type="radio"][name="theme"] {
     accent-color: #d4af37;
 }
+
+
+/* Custom gold radio dots in the Customization popup (Language and Layout). */
+#theme-popup input[type="radio"][name="language"],
+#theme-popup input[type="radio"][name="theme"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  margin: 0 9px 0 0 !important;
+  border: 2px solid #e4e9f0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+  accent-color: #f5c542 !important;
+}
+#theme-popup input[type="radio"][name="language"]:checked,
+#theme-popup input[type="radio"][name="theme"]:checked {
+  border-color: #f5c542 !important;
+  background: radial-gradient(circle, #f5c542 0 48%, transparent 52%) !important;
+  box-shadow: 0 0 8px rgba(245,197,66,.55) !important;
+}
+#theme-popup input[type="radio"][name="language"]:focus-visible,
+#theme-popup input[type="radio"][name="theme"]:focus-visible {
+  outline: 2px solid #f5c542 !important;
+  outline-offset: 3px !important;
+}
