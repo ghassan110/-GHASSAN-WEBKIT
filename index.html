@@ -25,7 +25,7 @@
     <meta name="twitter:title" content="GHASSAN WEBKIT">
     <meta name="twitter:description"
         content="GHASSAN WEBKIT — PlayStation 4 exploit host.">
-    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <meta name="twitter:image" content="https://ghassan110.github.io/-GHASSAN-WEBKIT/branding/ghassan-favicon.svg">
     <link rel="icon" href="./branding/ghassan-favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./branding/ghassan-favicon.svg">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -34,7 +34,7 @@
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
     <style>
-        /* Internet connectivity indicator (independent of WebKitty themes) */
+        /* Internet connectivity indicator (independent of GHASSAN WEBKIT themes) */
         #internetStatus {
             display: inline-flex;
             align-items: center;
@@ -77,7 +77,7 @@
         if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
             if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
                 window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
+                window.location.href = "https://ghassan110.github.io/-GHASSAN-WEBKIT/";
             } else {
                 localStorage.setItem("dontHTTPS", "1");
             }
@@ -168,7 +168,7 @@
                 <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
             </div>
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                href="https://ghassan110.github.io/-GHASSAN-WEBKIT/" style="text-decoration: none;">
                 <button
                     class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                     payloads using a PayLoader - External link</button>
@@ -456,7 +456,7 @@
                     </div>
                     <a hidden
                         class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                        href="https://ghassan110.github.io/-GHASSAN-WEBKIT/" style="text-decoration: none;">
                         <button
                             class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                             payloads using a payload loader - External link</button>
@@ -950,7 +950,7 @@
     <script src="./includes/js/payloadsHandler.js"></script>
     <script>
         // Perform one lightweight internet reachability check per page load.
-        // This is independent of the offline cache and does not delay WebKitty startup.
+        // This is independent of the offline cache and does not delay GHASSAN WEBKIT startup.
         (function () {
             function checkInternetConnection() {
                 var indicator = document.getElementById('internetStatus');
@@ -995,7 +995,7 @@
 
                 pingImage.onload = function () { setConnectionStatus(true); };
                 pingImage.onerror = function () { setConnectionStatus(false); };
-                pingImage.src = 'https://www.google.com/favicon.ico?webkitty-connectivity=' + new Date().getTime();
+                pingImage.src = 'https://www.google.com/favicon.ico?ghassanwebkit-connectivity=' + new Date().getTime();
             }
 
             if (document.readyState === 'loading') {
