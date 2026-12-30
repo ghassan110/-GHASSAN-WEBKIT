@@ -1,9 +1,18 @@
 // DOM event listeners and popup toggle functions.
 
-// Keep the initial screen in place after activation; do not auto-scroll to the status panel.\n\n// Jailbreak launch
+// Keep the initial screen in place after activation; do not auto-scroll to the status panel.\n\n// Switch to the full-screen exploit workspace without scrolling the page.
+function showExploitWorkspace() {
+    document.body.classList.add('gw-exploit-active');
+    if (ui.mainContainer) ui.mainContainer.scrollTop = 0;
+    if (ui.initialScreen) ui.initialScreen.setAttribute('aria-hidden', 'true');
+    if (ui.exploitScreen) ui.exploitScreen.setAttribute('aria-hidden', 'false');
+}
+
+// Jailbreak launch
 ui.exploitRunBtn.addEventListener('click', function () {
     if (user.blockJailbreak) return;
     user.blockJailbreak = true;
+    showExploitWorkspace();
     chooseHEN();
     jailbreak();
 });
@@ -11,6 +20,7 @@ ui.exploitRunBtn.addEventListener('click', function () {
 ui.psLogoContainer.addEventListener('click', function () {
     if (user.blockJailbreak) return;
     user.blockJailbreak = true;
+    showExploitWorkspace();
     chooseHEN();
     jailbreak();
 });
