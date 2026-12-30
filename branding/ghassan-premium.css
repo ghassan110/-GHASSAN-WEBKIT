@@ -917,3 +917,10 @@ body {
   color: #fff !important;
   box-sizing: border-box !important;
 }
+
+
+/* Gold selected indicators in Customization: Language and Layout only. */
+#theme-popup input[type="radio"][name="language"],
+#theme-popup input[type="radio"][name="theme"] {
+    accent-color: #d4af37;
+}
