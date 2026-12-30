@@ -994,3 +994,20 @@ body {
   border: 1px solid rgba(239, 68, 68, .9) !important;
   box-shadow: 0 0 12px rgba(239, 68, 68, .12) !important;
 }
+
+
+/* Compatibility status card colors apply consistently on every screen size. */
+#initial-screen .compatibilityMessage p.status-supported,
+.compatibilityMessage p.status-supported {
+  color: #bbf7d0 !important;
+  background: rgba(22, 163, 74, .16) !important;
+  border: 1px solid rgba(34, 197, 94, .95) !important;
+  box-shadow: 0 0 12px rgba(34, 197, 94, .12) !important;
+}
+#initial-screen .compatibilityMessage p.status-unsupported,
+.compatibilityMessage p.status-unsupported {
+  color: #fecaca !important;
+  background: rgba(220, 38, 38, .16) !important;
+  border: 1px solid rgba(239, 68, 68, .95) !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, .12) !important;
+}
