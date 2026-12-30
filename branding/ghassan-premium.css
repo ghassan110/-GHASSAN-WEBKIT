@@ -1,224 +1,311 @@
-/* GHASSAN WEBKIT — premium layout pass
-   Presentation only: no exploit logic, event handlers, cache, or payload files changed. */
-:root {
-  --gw-premium-bg: #080d18;
-  --gw-premium-panel: rgba(15, 25, 43, .96);
-  --gw-premium-line: rgba(104, 164, 226, .20);
-  --gw-premium-blue: #2388ed;
-  --gw-premium-muted: #91a5bf;
-}
-html, body { background-color: var(--gw-premium-bg) !important; }
-body {
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(30, 100, 176, .19), transparent 42%),
-    linear-gradient(180deg, #080d18 0%, #0a1220 58%, #080d18 100%) !important;
-}
+/* GHASSAN WEBKIT — premium composition and spacing.
+   Layout-only layer: deliberately inherits every existing color and theme choice.
+   No markup, exploit handlers, cache, payloads, or HEN logic are changed. */
+
 #initial-screen {
-  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr) !important;
+  grid-template-rows: auto auto auto auto;
+  align-content: center !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  column-gap: clamp(28px, 5vw, 76px) !important;
+  row-gap: 0 !important;
+  width: 100% !important;
   min-height: 100vh !important;
   height: auto !important;
-  padding: 104px 28px 52px !important;
-  gap: 0 !important;
-  justify-content: flex-start !important;
+  padding: 112px clamp(24px, 6vw, 100px) 58px !important;
+  overflow: visible !important;
 }
-#initial-screen header {
+#initial-screen > header {
+  position: absolute !important;
   top: 18px !important;
-  width: min(1160px, calc(100% - 48px)) !important;
-  min-height: 58px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(1180px, calc(100% - 48px)) !important;
+  min-height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
   padding: 8px 12px !important;
-  border: 1px solid rgba(115, 165, 220, .22) !important;
-  border-radius: 16px !important;
-  background: rgba(8, 16, 30, .96) !important;
-  box-shadow: 0 12px 34px rgba(0,0,0,.32) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }
-#initial-screen header > div:first-child { display:flex; align-items:center; gap:7px; }
-#initial-screen header button, #updateCache {
+#initial-screen > header > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+#initial-screen > header button,
+#updateCache {
   min-height: 40px !important;
-  border: 1px solid rgba(135, 170, 210, .17) !important;
+  padding: 8px 14px !important;
   border-radius: 11px !important;
-  background: #111e32 !important;
-  color: #dceaff !important;
 }
-#initial-screen header button:hover, #updateCache:hover {
-  background: #172b47 !important;
-  border-color: rgba(60, 151, 255, .55) !important;
-}
-#updateCache { padding: 0 15px !important; font-size: 12px !important; font-weight: 800 !important; }
 .gw-masthead {
-  order: 0 !important;
-  width: min(720px, 94%) !important;
-  margin: 4px auto 26px !important;
-  padding: 4px 14px 10px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  width: min(720px, 88%) !important;
+  margin: 0 auto clamp(28px, 4vh, 48px) !important;
+  padding: 0 12px !important;
 }
-.gw-main-logo { max-width: 510px !important; max-height: 96px !important; }
+.gw-main-logo {
+  display: block !important;
+  width: min(540px, 100%) !important;
+  max-height: 100px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+}
 #pslogo {
-  order: 1 !important;
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  justify-self: center !important;
+  align-self: end !important;
   margin: 0 auto !important;
   padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
 }
 #ps-logo-container {
-  width: 172px !important; height: 172px !important;
-  min-width: 172px !important; min-height: 172px !important;
-  padding: 28px !important;
-  border-radius: 38px !important;
-  border: 1px solid rgba(71, 157, 255, .58) !important;
-  background: linear-gradient(145deg, #142d4c, #0b1729 68%) !important;
-  box-shadow: 0 0 0 9px rgba(35,136,237,.055), 0 18px 52px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.08) !important;
+  width: clamp(150px, 16vw, 194px) !important;
+  height: clamp(150px, 16vw, 194px) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: clamp(22px, 3vw, 34px) !important;
+  border-radius: 34px !important;
 }
-#ps-logo { width: 100px !important; height: 100px !important; fill: #e8f4ff !important; filter: drop-shadow(0 5px 14px rgba(35,136,237,.3)); }
+#ps-logo {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 112px !important;
+  max-height: 112px !important;
+}
 #click-to-start-text {
-  order: 2 !important;
-  margin: 17px auto 0 !important;
-  color: #f0f6ff !important;
-  font-size: 19px !important;
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+  justify-self: center !important;
+  max-width: 90% !important;
+  margin: 18px auto 0 !important;
+  text-align: center !important;
+  font-size: clamp(17px, 1.5vw, 21px) !important;
   font-weight: 800 !important;
-  letter-spacing: .12em !important;
-  text-transform: uppercase;
+  letter-spacing: .06em !important;
+  line-height: 1.4 !important;
 }
-#stopAutoJb { order: 3 !important; }
+#stopAutoJb {
+  grid-column: 1 !important;
+  justify-self: center !important;
+  margin: 12px auto 0 !important;
+}
 #initial-screen .compatibilityMessage {
-  order: 4 !important;
-  width: min(760px, 94%) !important;
-  margin: 24px auto 18px !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: end !important;
+  justify-self: stretch !important;
   display: grid !important;
-  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
+  width: 100% !important;
+  max-width: 620px !important;
+  margin: 0 auto 20px !important;
 }
 #initial-screen .compatibilityMessage p {
-  min-height: 62px !important;
-  padding: 13px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  min-height: 68px !important;
   margin: 0 !important;
-  border: 1px solid rgba(93, 148, 207, .22) !important;
-  border-radius: 14px !important;
-  background: #101d30 !important;
-  color: #c8dcf5 !important;
-  font-size: 15px !important;
-  font-weight: 750 !important;
-  box-shadow: none !important;
-}
-#initial-screen .compatibilityMessage p.status-unsupported {
-  border-color: rgba(239,68,68,.65) !important;
-  background: rgba(74, 20, 31, .62) !important;
-  color: #ff6878 !important;
+  padding: 13px 16px !important;
+  border-radius: 13px !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere !important;
 }
 #choosejb-initial {
-  order: 5 !important;
-  width: min(860px, 96%) !important;
-  margin: 10px auto 0 !important;
-  padding: 22px 24px !important;
-  border: 1px solid var(--gw-premium-line) !important;
-  border-radius: 19px !important;
-  background: var(--gw-premium-panel) !important;
-  box-shadow: 0 18px 48px rgba(0,0,0,.24) !important;
+  grid-column: 2 !important;
+  grid-row: 3 / span 2 !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  max-width: 620px !important;
+  margin: 0 auto !important;
+  padding: clamp(20px, 2.4vw, 30px) !important;
+  border-radius: 18px !important;
 }
 #choosejb-initial h3 {
-  margin-bottom: 16px !important;
-  color: #eaf3ff !important;
-  font-size: 16px !important;
+  margin: 0 0 20px !important;
+  text-align: start !important;
+  font-size: clamp(17px, 1.4vw, 20px) !important;
   font-weight: 800 !important;
-  letter-spacing: .02em;
+}
+#choosejb-initial > div {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
 }
 #choosejb-initial label {
-  min-height: 56px !important;
-  padding: 12px 20px !important;
-  border: 1px solid rgba(122, 158, 202, .20) !important;
-  border-radius: 13px !important;
-  background: #111f33 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  min-height: 62px !important;
+  margin: 0 !important;
+  padding: 12px 10px !important;
+  border-radius: 12px !important;
+  text-align: center !important;
 }
-#choosejb-initial label:has(input:checked) {
-  border-color: #368fe8 !important;
-  background: #142e4c !important;
-  box-shadow: inset 0 0 0 1px rgba(54,143,232,.22) !important;
+#choosejb-initial label span {
+  font-size: clamp(13px, 1.1vw, 16px) !important;
+  white-space: nowrap !important;
 }
-#choosejb-initial input[type="radio"] { accent-color: #4ba4ff !important; }
-#scrollDown { order: 6 !important; position: relative !important; bottom: auto !important; margin: 24px auto 0 !important; color: #7899bf !important; }
+#choosejb-initial label input { flex: 0 0 auto !important; }
+#scrollDown {
+  grid-column: 1 / -1 !important;
+  grid-row: 5 !important;
+  position: relative !important;
+  justify-self: center !important;
+  margin: 30px auto 0 !important;
+  bottom: auto !important;
+}
+
+/* Exploit workspace: balanced two-panel dashboard, with a clean single-column fallback. */
 #exploit-main-screen {
   min-height: 100vh !important;
   height: auto !important;
-  padding: 34px 24px 64px !important;
-  background: transparent !important;
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 64px) 70px !important;
 }
 #exploitContainer {
-  width: min(1180px, 100%) !important;
-  max-width: 1180px !important;
-  margin: 0 auto !important;
-  gap: 18px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important;
   align-items: stretch !important;
+  gap: clamp(16px, 2vw, 26px) !important;
+  width: min(1240px, 100%) !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
 }
-#exploit-status-panel, #payloadsSection {
+#exploit-status-panel,
+#payloadsSection {
   min-width: 0 !important;
-  padding: 24px !important;
-  border: 1px solid var(--gw-premium-line) !important;
-  border-radius: 20px !important;
-  background: var(--gw-premium-panel) !important;
-  box-shadow: 0 18px 50px rgba(0,0,0,.25) !important;
-}
-#state, #payloads-section-title { color: #eaf3ff !important; font-size: 20px !important; font-weight: 850 !important; }
-#DebugConsole {
-  min-height: 190px !important;
-  border: 1px solid rgba(105,145,190,.14) !important;
-  border-radius: 13px !important;
-  background: #050a12 !important;
-  color: #b8d7f8 !important;
-}
-#henSelection { gap: 8px !important; flex-wrap: wrap !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-#henSelection label { min-height: 42px !important; padding: 8px 12px !important; border-radius: 10px !important; background: #142238 !important; border: 1px solid rgba(125,160,200,.18) !important; }
-#henSelection label:has(input:checked) { border-color: #368fe8 !important; background: #173453 !important; }
-#exploitActions { display: flex !important; flex-direction: column !important; gap: 10px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; margin-top: 14px !important; }
-#exploitRun {
   width: 100% !important;
-  min-height: 58px !important;
-  border: 1px solid rgba(100,176,255,.5) !important;
-  border-radius: 13px !important;
-  background: linear-gradient(105deg, #176ac0, #15519a) !important;
-  box-shadow: 0 9px 24px rgba(20,102,190,.22) !important;
-  font-size: 16px !important;
-  font-weight: 850 !important;
+  height: auto !important;
+  min-height: 520px !important;
+  padding: clamp(18px, 2vw, 28px) !important;
+  border-radius: 18px !important;
 }
-#exploitRun:hover { filter: brightness(1.1); }
-#payloadsSection { gap: 14px !important; }
-#payloadsSection button, #payloadsSection .tabs button {
+#exploit-status-panel > div:first-child,
+#payloadsSection > div:first-child {
+  align-items: center !important;
+  gap: 12px !important;
+}
+#state,
+#payloads-section-title {
+  margin-bottom: 16px !important;
+  line-height: 1.3 !important;
+  font-size: clamp(18px, 1.5vw, 22px) !important;
+  font-weight: 800 !important;
+}
+#DebugConsole {
+  min-height: 230px !important;
+  max-height: 38vh !important;
+  margin-bottom: 18px !important;
+  padding: 16px !important;
+  border-radius: 12px !important;
+  overflow: auto !important;
+}
+#henSelection {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  width: 100% !important;
+  margin: 0 0 16px !important;
+}
+#henSelection label {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 9px 7px !important;
   border-radius: 10px !important;
 }
-#settings-popup, #about-popup, #theme-popup {
-  border: 1px solid rgba(100,160,225,.24) !important;
-  border-radius: 19px !important;
-  background: #0e192a !important;
-  box-shadow: 0 24px 80px rgba(0,0,0,.55) !important;
+#henSelection label span {
+  font-size: 13px !important;
+  white-space: nowrap !important;
 }
-button { transition: background-color .16s ease, border-color .16s ease, filter .16s ease !important; }
+#exploitActions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+}
+#exploitRun {
+  width: 100% !important;
+  min-height: 62px !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+#autoJbTempStop { min-height: 44px !important; border-radius: 10px !important; }
+#payloadsSection { display: flex !important; flex-direction: column !important; }
+#payloadsSection .tabs { margin-bottom: 14px !important; }
+#payloadsSection button { min-height: 40px; border-radius: 10px !important; }
+#settings-popup,
+#about-popup,
+#theme-popup {
+  max-width: min(620px, calc(100vw - 28px)) !important;
+  max-height: min(88vh, 820px) !important;
+  overflow-y: auto !important;
+  border-radius: 18px !important;
+}
+#settings-popup label,
+#theme-popup label { min-height: 42px; padding: 7px 10px; border-radius: 9px; }
+
 @media (max-width: 900px) {
-  #initial-screen { padding: 92px 14px 36px !important; }
-  #initial-screen header { width: calc(100% - 24px) !important; }
-  #ps-logo-container { width: 142px !important; height: 142px !important; min-width:142px !important; min-height:142px !important; border-radius:30px !important; }
-  #ps-logo { width:82px !important; height:82px !important; }
-  #choosejb-initial { padding: 17px !important; }
-  #exploit-main-screen { padding: 22px 12px 42px !important; }
-  #exploit-status-panel, #payloadsSection { padding: 17px !important; }
+  #initial-screen {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    justify-items: center !important;
+    padding: 96px 18px 40px !important;
+  }
+  .gw-masthead { grid-column: 1 !important; grid-row: auto !important; margin-bottom: 24px !important; }
+  #pslogo, #click-to-start-text, #stopAutoJb,
+  #initial-screen .compatibilityMessage, #choosejb-initial, #scrollDown {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  #pslogo { align-self: center !important; }
+  #initial-screen .compatibilityMessage { width: min(680px, 96%) !important; margin: 24px auto 16px !important; }
+  #choosejb-initial { width: min(680px, 96%) !important; }
+  #exploitContainer { grid-template-columns: minmax(0, 1fr) !important; }
+  #exploit-status-panel, #payloadsSection { min-height: 0 !important; }
 }
 @media (max-width: 520px) {
-  #initial-screen { padding: 84px 10px 30px !important; }
-  #initial-screen header { min-height: 46px !important; gap: 5px !important; }
-  #initial-screen header button { min-height: 34px !important; padding: 5px !important; }
-  #updateCache { padding: 0 8px !important; font-size: 10px !important; }
-  .gw-masthead { margin-bottom: 18px !important; }
-  .gw-main-logo { max-height: 68px !important; }
-  #ps-logo-container { width: 124px !important; height: 124px !important; min-width:124px !important; min-height:124px !important; padding:18px !important; border-radius:26px !important; }
-  #ps-logo { width:72px !important; height:72px !important; }
-  #initial-screen .compatibilityMessage { grid-template-columns: 1fr !important; gap: 8px !important; margin: 17px auto !important; }
-  #initial-screen .compatibilityMessage p { min-height: 49px !important; font-size: 13px !important; }
-  #choosejb-initial { width: 100% !important; padding: 14px !important; }
-  #choosejb-initial > div { gap: 7px !important; }
-  #choosejb-initial label { min-height: 48px !important; padding: 9px 12px !important; }
-  #exploitContainer { display: flex !important; flex-direction: column !important; }
+  #initial-screen { padding: 86px 12px 30px !important; }
+  #initial-screen > header { width: calc(100% - 16px) !important; top: 8px !important; padding: 5px 7px !important; gap: 5px !important; }
+  #initial-screen > header button { min-height: 34px !important; padding: 5px 8px !important; }
+  .gw-masthead { width: 96% !important; margin-bottom: 18px !important; }
+  .gw-main-logo { max-height: 70px !important; }
+  #ps-logo-container { width: 126px !important; height: 126px !important; padding: 18px !important; border-radius: 25px !important; }
+  #ps-logo { max-width: 78px !important; max-height: 78px !important; }
+  #click-to-start-text { margin-top: 13px !important; font-size: 16px !important; }
+  #initial-screen .compatibilityMessage { grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; margin: 18px auto 14px !important; }
+  #initial-screen .compatibilityMessage p { min-height: 48px !important; padding: 10px 12px !important; }
+  #choosejb-initial { padding: 15px !important; }
+  #choosejb-initial > div { grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
+  #choosejb-initial label { min-height: 48px !important; justify-content: flex-start !important; padding: 9px 13px !important; }
+  #henSelection { grid-template-columns: minmax(0,1fr) !important; }
+  #henSelection label { justify-content: flex-start !important; padding: 10px 12px !important; }
+  #DebugConsole { min-height: 180px !important; max-height: 34vh !important; }
+  #exploit-main-screen { padding: 18px 10px 40px !important; }
+  #exploit-status-panel, #payloadsSection { padding: 15px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
