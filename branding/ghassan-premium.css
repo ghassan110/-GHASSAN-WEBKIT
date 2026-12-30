@@ -804,3 +804,23 @@ body {
   background: #111c2b !important;
   border-color: #347fc2 !important;
 }
+
+
+/* Gold focus/selection indicator only for GoldHEN versions and Exploit Chain.
+   Leave the Options checkboxes and all other radio groups unchanged. */
+#settings-popup #chooseGoldHEN input[type="radio"],
+#settings-popup #chooseExploitChain input[type="radio"] {
+  accent-color: #f5c542 !important;
+}
+#settings-popup #chooseGoldHEN label:focus-within,
+#settings-popup #chooseExploitChain label:focus-within {
+  outline: 2px solid #f5c542 !important;
+  outline-offset: 3px !important;
+  border-radius: 5px !important;
+}
+#settings-popup #chooseGoldHEN label:hover input[type="radio"],
+#settings-popup #chooseExploitChain label:hover input[type="radio"],
+#settings-popup #chooseGoldHEN label:focus-within input[type="radio"],
+#settings-popup #chooseExploitChain label:focus-within input[type="radio"] {
+  accent-color: #f5c542 !important;
+}
