@@ -1,0 +1,10 @@
+/* GHASSAN WEBKIT identity layer — keeps the upstream interface and exploit logic intact. */
+#ghassan-brand {
+  position: fixed; z-index: 9999; right: 14px; bottom: 12px;
+  padding: 7px 12px; border: 1px solid rgba(96,165,250,.45);
+  border-radius: 999px; background: rgba(17,24,39,.88);
+  color: #dbeafe; font: 700 12px/1.2 system-ui,sans-serif;
+  letter-spacing: .08em; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  pointer-events: none; backdrop-filter: blur(8px);
+}
+html[dir="rtl"] #ghassan-brand { right: auto; left: 14px; }
