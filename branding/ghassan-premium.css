@@ -954,3 +954,43 @@ body {
   outline: 2px solid #f5c542 !important;
   outline-offset: 3px !important;
 }
+
+
+/* Gold selected dot for every Theme appearance option in Customization. */
+#theme-popup input[type="radio"][name="colorTheme"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  margin: 0 9px 0 0 !important;
+  border: 2px solid #e4e9f0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+}
+#theme-popup input[type="radio"][name="colorTheme"]:checked {
+  border-color: #f5c542 !important;
+  background: radial-gradient(circle, #f5c542 0 48%, transparent 52%) !important;
+  box-shadow: 0 0 8px rgba(245,197,66,.55) !important;
+}
+#theme-popup input[type="radio"][name="colorTheme"]:focus-visible {
+  outline: 2px solid #f5c542 !important;
+  outline-offset: 3px !important;
+}
+
+/* Clear green/red firmware compatibility cards. */
+#initial-screen .compatibilityMessage p.status-supported {
+  color: #b9f8d0 !important;
+  background: rgba(22, 163, 74, .14) !important;
+  border: 1px solid rgba(34, 197, 94, .85) !important;
+  box-shadow: 0 0 12px rgba(34, 197, 94, .12) !important;
+}
+#initial-screen .compatibilityMessage p.status-unsupported {
+  color: #fecaca !important;
+  background: rgba(220, 38, 38, .14) !important;
+  border: 1px solid rgba(239, 68, 68, .9) !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, .12) !important;
+}
