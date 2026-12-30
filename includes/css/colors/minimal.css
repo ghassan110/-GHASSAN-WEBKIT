@@ -1,0 +1,6 @@
+/* GHASSAN WEBKIT — Minimal Dark theme */
+#ps-logo { fill:#d1d5db !important; }
+#exploitRun { background:#303846 !important; border-color:#687386 !important; box-shadow:none !important; }
+#choosejb-initial input[type="radio"], #henSelection input[type="radio"] { accent-color:#d1d5db !important; }
+#choosejb-initial label:has(input:checked), .fwSelected, .tabs button[aria-selected="true"] { background:#252d39 !important; color:#f3f4f6 !important; border-color:#8792a2 !important; }
+#initial-screen header button:hover, #updateCache:hover { border-color:#8792a2 !important; }
