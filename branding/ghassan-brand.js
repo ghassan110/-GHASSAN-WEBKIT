@@ -1,31 +1,38 @@
-/* GHASSAN WEBKIT branding only; does not alter exploit routines. */
+/* GHASSAN WEBKIT branding only; exploit routines are not modified. */
 (function () {
   function addBrand() {
-    if (document.getElementById('ghassan-brand')) return;
-    var tag = document.createElement('div');
-    tag.id = 'ghassan-brand';
-    tag.textContent = 'GHASSAN WEBKIT  •  PRO MAX';
+    var tag = document.getElementById('ghassan-brand');
+    if (!tag) {
+      tag = document.createElement('div');
+      tag.id = 'ghassan-brand';
+      document.body.appendChild(tag);
+    }
+    tag.textContent = 'GHASSAN WEBKIT';
     tag.setAttribute('aria-label', 'GHASSAN WEBKIT');
-    document.body.appendChild(tag);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBrand);
-  else addBrand();
-})();
-  function updateCompatibilityStatus() {
+
+  function updateCompatibilityColors() {
     var box = document.querySelector('.compatibilityMessage');
     if (!box) return;
-    var textValue = box.textContent.toLowerCase();
-    var unsupported = /not supported|unsupported|not compatible|غير مدعوم|غير متوافق|غير مدعومه|غير مدعومة/.test(textValue);
+    var text = box.textContent.toLowerCase();
+    var unsupported = /not on a ps4|unsupported|not supported|not compatible|غير مدعوم|غير متوافق|غير مدعومه|غير مدعومة|linux|android|windows|macos|ios|unknown platform|playstation 5/.test(text);
     box.querySelectorAll('p').forEach(function (line) {
       line.classList.toggle('status-unsupported', unsupported);
     });
   }
-  function watchCompatibilityStatus() {
+
+  function init() {
+    addBrand();
+    updateCompatibilityColors();
     var box = document.querySelector('.compatibilityMessage');
-    if (!box || box.dataset.gwWatching) return;
-    box.dataset.gwWatching = '1';
-    new MutationObserver(updateCompatibilityStatus).observe(box, {childList:true, subtree:true, characterData:true});
-    updateCompatibilityStatus();
+    if (box && !box.dataset.gwStatusWatch) {
+      box.dataset.gwStatusWatch = '1';
+      new MutationObserver(updateCompatibilityColors).observe(box, {
+        childList: true, subtree: true, characterData: true
+      });
+    }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchCompatibilityStatus);
-  else watchCompatibilityStatus();
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
