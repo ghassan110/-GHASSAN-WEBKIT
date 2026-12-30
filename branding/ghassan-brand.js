@@ -1,35 +1,55 @@
-/* GHASSAN WEBKIT branding only; exploit routines are not modified. */
+/* GHASSAN WEBKIT visual cleanup; exploit routines are not modified. */
 (function () {
-  function removeBrand() {
-    var tag = document.getElementById('ghassan-brand');
-    if (tag) tag.remove();
+  function cleanBrand() {
+    document.querySelectorAll('#ghassan-brand').forEach(function (el) { el.remove(); });
+    // Also remove a late-injected copy if the page adds it after startup.
+    document.querySelectorAll('body *').forEach(function (el) {
+      if (el.children.length === 0 && el.textContent.trim() === 'GHASSAN WEBKIT' &&
+          el.getBoundingClientRect().bottom > window.innerHeight - 90) {
+        el.remove();
+      }
+    });
   }
 
-  function updateCompatibilityColors() {
-    var box = document.querySelector('.compatibilityMessage');
-    if (!box) return;
+  function updateCompatibility() {
+    var box = document.querySelector('#initial-screen .compatibilityMessage');
+    var fw = document.getElementById('PS4FW');
     var chain = document.getElementById('exploitChainLabel');
-    if (chain) {
-      var value = chain.textContent.trim();
-      chain.hidden = !value || value === '-';
+    if (!box || !chain) return;
+    var value = chain.textContent.trim();
+    var empty = !value || value === '-';
+    chain.hidden = empty;
+    if (empty) {
+      box.classList.add('gw-single-status');
+      chain.style.display = 'none';
+      if (fw) {
+        fw.style.width = '100%';
+        fw.style.gridColumn = '1 / -1';
+      }
+    } else {
+      box.classList.remove('gw-single-status');
+      chain.style.removeProperty('display');
+      if (fw) {
+        fw.style.removeProperty('width');
+        fw.style.removeProperty('grid-column');
+      }
     }
-    var text = box.textContent.toLowerCase();
-    var unsupported = /not on a ps4|unsupported|not supported|not compatible|غير مدعوم|غير متوافق|غير مدعومه|غير مدعومة|linux|android|windows|macos|ios|unknown platform|playstation 5/.test(text);
-    box.querySelectorAll('p').forEach(function (line) {
-      line.classList.toggle('status-unsupported', unsupported);
+    var unsupported = /not on a ps4|unsupported|not supported|not compatible|غير مدعوم|غير متوافق|linux|android|windows|macos|ios|unknown platform|playstation 5/i.test(
+      (fw ? fw.textContent : '') + ' ' + value
+    );
+    [fw, chain].forEach(function (line) {
+      if (line) line.classList.toggle('status-unsupported', unsupported);
     });
   }
 
   function init() {
-    removeBrand();
-    updateCompatibilityColors();
-    var box = document.querySelector('.compatibilityMessage');
-    if (box && !box.dataset.gwStatusWatch) {
-      box.dataset.gwStatusWatch = '1';
-      new MutationObserver(updateCompatibilityColors).observe(box, {
-        childList: true, subtree: true, characterData: true
-      });
-    }
+    cleanBrand();
+    updateCompatibility();
+    var observer = new MutationObserver(function () {
+      cleanBrand();
+      updateCompatibility();
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
