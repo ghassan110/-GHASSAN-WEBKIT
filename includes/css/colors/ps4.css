@@ -1,0 +1,11 @@
+/* GHASSAN WEBKIT — PlayStation 4 primary appearance */
+#ps-logo { fill: #0070d1 !important; }
+#exploitRun { background: linear-gradient(135deg,#0756a8,#003b78) !important; border-color:#1688e8 !important; }
+#choosejb-initial input[type="radio"], #henSelection input[type="radio"] { accent-color:#1688e8 !important; }
+#choosejb-initial label:has(input:checked), .fwSelected, .tabs button[aria-selected="true"] {
+  background:rgba(0,112,209,.18) !important;
+  color:#8bc8ff !important;
+  border-color:#1688e8 !important;
+}
+#initial-screen header button:hover, #updateCache:hover { border-color:#1688e8 !important; }
+::-webkit-scrollbar-thumb { background:#1268b3 !important; }
