@@ -495,3 +495,10 @@ html[dir="rtl"] #ghassan-brand {
     padding: 8px 11px !important;
   }
 }
+
+
+/* Requested mobile cleanup */
+#ghassan-brand { display:none !important; }
+#initial-screen .compatibilityMessage:has(#exploitChainLabel[hidden]) { grid-template-columns:1fr !important; }
+#initial-screen .compatibilityMessage #PS4FW { width:100%; text-align:center !important; }
+#initial-screen .compatibilityMessage #exploitChainLabel[hidden] { display:none !important; }
