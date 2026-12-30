@@ -2,7 +2,7 @@
 (function () {
   function cleanBrand() {
     document.querySelectorAll('#ghassan-brand').forEach(function (el) { el.remove(); });
-    // One-time cleanup only: never scan the whole page during exploit activity.
+    // Also remove a late-injected copy if the page adds it after startup.
     document.querySelectorAll('body *').forEach(function (el) {
       if (el.children.length === 0 && el.textContent.trim() === 'GHASSAN WEBKIT' &&
           el.getBoundingClientRect().bottom > window.innerHeight - 90) {
@@ -45,19 +45,11 @@
   function init() {
     cleanBrand();
     updateCompatibility();
-
-    // Watch only the two status labels, not the entire document.
-    var targets = [
-      document.getElementById('PS4FW'),
-      document.getElementById('exploitChainLabel')
-    ].filter(Boolean);
-
-    if (targets.length && window.MutationObserver) {
-      var observer = new MutationObserver(updateCompatibility);
-      targets.forEach(function (target) {
-        observer.observe(target, { childList: true, characterData: true, subtree: true });
-      });
-    }
+    var observer = new MutationObserver(function () {
+      cleanBrand();
+      updateCompatibility();
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
