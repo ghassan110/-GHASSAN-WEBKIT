@@ -529,3 +529,152 @@ body #ghassan-brand {
 #initial-screen .compatibilityMessage.gw-single-status #exploitChainLabel {
   display: none !important;
 }
+
+
+/* FINAL RESPONSIVE PASS — desktop, PS4 browser and narrow screens.
+   Keep declarations conservative for the PS4 WebKit browser. */
+html, body {
+  width: 100%;
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+}
+*, *:before, *:after { box-sizing: border-box; }
+.mainContainer { width: 100% !important; max-width: 100% !important; overflow-x: hidden; }
+
+#initial-screen {
+  width: 100% !important;
+  min-height: 100vh !important;
+  height: auto !important;
+  padding: 112px 24px 48px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+}
+#initial-screen header {
+  width: calc(100% - 48px) !important;
+  max-width: 1180px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 54px;
+}
+.gw-masthead {
+  display: block !important;
+  width: 620px !important;
+  max-width: 90% !important;
+  margin: 0 auto 22px !important;
+  padding: 8px 14px !important;
+}
+.gw-main-logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 500px !important;
+  height: auto !important;
+  max-height: 92px !important;
+  margin: 0 auto !important;
+}
+
+/* Square-ish PS start control (not a circle). */
+#pslogo {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+#ps-logo-container {
+  display: flex !important;
+  width: 154px !important;
+  height: 154px !important;
+  min-width: 154px !important;
+  min-height: 154px !important;
+  padding: 22px !important;
+  border-radius: 27px !important;
+  overflow: hidden !important;
+}
+#ps-logo {
+  display: block !important;
+  width: 88px !important;
+  height: 88px !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+#click-to-start-text {
+  display: block !important;
+  max-width: 90vw;
+  text-align: center !important;
+  margin: 12px auto 0 !important;
+  line-height: 1.35 !important;
+}
+#initial-screen .compatibilityMessage {
+  width: 760px !important;
+  max-width: 94% !important;
+  margin: 18px auto 22px !important;
+  gap: 12px !important;
+}
+#initial-screen .compatibilityMessage p {
+  min-width: 0 !important;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  line-height: 1.35 !important;
+}
+#initial-screen .compatibilityMessage.gw-single-status {
+  width: 620px !important;
+  max-width: 92% !important;
+}
+#choosejb-initial {
+  width: 760px !important;
+  max-width: 94% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#choosejb-initial label {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+#scrollDown { position: relative !important; bottom: auto !important; margin: 20px auto 0 !important; }
+
+@media screen and (max-width: 900px) {
+  #initial-screen { padding: 96px 16px 36px !important; }
+  #initial-screen header { width: calc(100% - 24px) !important; }
+  .gw-masthead { width: 92% !important; margin-bottom: 18px !important; }
+  .gw-main-logo { max-width: 100% !important; max-height: 78px !important; }
+  #ps-logo-container {
+    width: 136px !important; height: 136px !important;
+    min-width: 136px !important; min-height: 136px !important;
+    border-radius: 24px !important;
+  }
+  #ps-logo { width: 78px !important; height: 78px !important; }
+  #initial-screen .compatibilityMessage { grid-template-columns: 1fr !important; }
+}
+@media screen and (max-width: 520px) {
+  #initial-screen { padding: 86px 10px 30px !important; }
+  #initial-screen header {
+    width: calc(100% - 16px) !important;
+    padding: 5px !important;
+  }
+  #initial-screen header button { font-size: 11px !important; }
+  #updateCache { font-size: 10px !important; }
+  .gw-masthead { width: 96% !important; padding: 6px 8px !important; }
+  .gw-main-logo { max-height: 64px !important; }
+  #ps-logo-container {
+    width: 120px !important; height: 120px !important;
+    min-width: 120px !important; min-height: 120px !important;
+    padding: 17px !important; border-radius: 21px !important;
+  }
+  #ps-logo { width: 70px !important; height: 70px !important; }
+  #initial-screen .compatibilityMessage { width: 96% !important; }
+  #initial-screen .compatibilityMessage p {
+    min-height: 54px !important; padding: 11px 10px !important;
+    font-size: 16px !important;
+  }
+  #choosejb-initial { width: 96% !important; padding: 13px !important; }
+}
