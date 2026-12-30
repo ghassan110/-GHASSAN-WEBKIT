@@ -824,3 +824,28 @@ body {
 #settings-popup #chooseExploitChain label:focus-within input[type="radio"] {
   accent-color: #f5c542 !important;
 }
+
+
+/* Refine controller focus indicator in the two requested settings groups only. */
+#settings-popup #chooseGoldHEN input[type="radio"],
+#settings-popup #chooseExploitChain input[type="radio"] {
+  accent-color: #f5c542 !important;
+}
+#settings-popup #chooseGoldHEN input[type="radio"]:focus,
+#settings-popup #chooseExploitChain input[type="radio"]:focus {
+  outline: 3px solid #f5c542 !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 3px rgba(245,197,66,.22) !important;
+}
+#settings-popup #chooseGoldHEN label:focus-within,
+#settings-popup #chooseExploitChain label:focus-within {
+  outline: 2px solid #f5c542 !important;
+  outline-offset: 3px !important;
+  border-radius: 7px !important;
+}
+
+/* Keep Options checkboxes unchanged; give the Close button a clean white frame. */
+#settings-popup #close-settings {
+  border: 2px solid #fff !important;
+  box-sizing: border-box !important;
+}
