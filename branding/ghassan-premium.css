@@ -692,166 +692,41 @@ body {
   }
 }
 
-
-
-/* Layout correction: centered hero stack with consistent widths and larger PS mark. */
-#initial-screen {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 0 !important;
-  padding: 108px 20px 48px !important;
-}
-#initial-screen > header {
-  left: 50% !important;
-  right: auto !important;
-  transform: translateX(-50%) !important;
-}
-#initial-screen .gw-masthead {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  width: min(560px, 92vw) !important;
-  margin: 0 auto 30px !important;
-  padding: 0 !important;
-}
+/* Small requested refinements only — preserve the existing classic layout. */
+#initial-screen .gw-masthead,
 #initial-screen .gw-main-logo {
-  display: block !important;
-  width: min(500px, 88vw) !important;
-  height: auto !important;
-  max-height: 112px !important;
-  margin: 0 auto !important;
-  object-fit: contain !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   object-position: center center !important;
 }
-#initial-screen #pslogo {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-}
+#initial-screen #pslogo { margin-top: 14px !important; }
 #initial-screen #ps-logo-container {
-  box-sizing: border-box !important;
-  width: clamp(184px, 21vw, 236px) !important;
-  height: clamp(184px, 21vw, 236px) !important;
-  padding: 34px !important;
-  margin: 0 auto !important;
-  border-radius: 38px !important;
+  width: 178px !important; height: 178px !important;
+  min-width: 178px !important; min-height: 178px !important;
+  padding: 25px !important;
 }
 #initial-screen #ps-logo {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 142px !important;
-  max-height: 142px !important;
-  margin: auto !important;
+  width: 112px !important; height: 112px !important;
+  max-width: 112px !important; max-height: 112px !important;
 }
-#initial-screen #click-to-start-text {
-  display: block !important;
-  width: min(620px, 92vw) !important;
-  max-width: 100% !important;
-  margin: 18px auto 22px !important;
-  padding: 0 10px !important;
-  text-align: center !important;
-  text-align-last: center !important;
-  direction: ltr !important;
-  unicode-bidi: plaintext !important;
-  line-height: 1.45 !important;
-}
-#initial-screen .compatibilityMessage {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  align-items: stretch !important;
-  justify-items: stretch !important;
-  width: min(620px, 92vw) !important;
-  max-width: 620px !important;
-  margin: 0 auto 18px !important;
-  gap: 12px !important;
-}
-#initial-screen .compatibilityMessage p {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-height: 66px !important;
-  margin: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  text-align-last: center !important;
-  direction: ltr !important;
-  padding: 12px 14px !important;
-}
-#initial-screen #choosejb-initial {
-  box-sizing: border-box !important;
-  width: min(620px, 92vw) !important;
-  max-width: 620px !important;
-  margin: 0 auto !important;
-  padding: 22px !important;
-  align-items: stretch !important;
-}
-#initial-screen #choosejb-initial h3 {
-  width: 100% !important;
-  text-align: center !important;
-  text-align-last: center !important;
-  margin: 0 0 16px !important;
-}
-#initial-screen #choosejb-initial > div {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  width: 100% !important;
-  gap: 12px !important;
-}
-#initial-screen #choosejb-initial label {
-  min-width: 0 !important;
-  width: 100% !important;
-  min-height: 62px !important;
-  justify-content: center !important;
-  margin: 0 !important;
-}
-#initial-screen #scrollDown {
-  position: relative !important;
-  inset: auto !important;
-  margin: 26px auto 0 !important;
-}
-#exploit-status-panel {
-  align-items: stretch !important;
-}
-#exploit-status-panel #henSelection,
-#exploit-status-panel #exploitActions {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-#exploit-status-panel #exploitRun {
-  display: flex !important;
-  width: 100% !important;
-  min-width: 100% !important;
-  max-width: 100% !important;
-  align-self: stretch !important;
-  justify-content: center !important;
-  text-align: center !important;
-  margin: 0 !important;
-}
-#exploit-status-panel #exploitRun > span {
-  text-align: center !important;
+@media (max-width: 900px) {
+  #initial-screen #ps-logo-container {
+    width: 158px !important; height: 158px !important;
+    min-width: 158px !important; min-height: 158px !important;
+  }
+  #initial-screen #ps-logo {
+    width: 98px !important; height: 98px !important;
+    max-width: 98px !important; max-height: 98px !important;
+  }
 }
 @media (max-width: 520px) {
-  #initial-screen { padding: 88px 12px 34px !important; }
-  #initial-screen .gw-masthead { width: 94vw !important; margin-bottom: 22px !important; }
-  #initial-screen .gw-main-logo { width: 90vw !important; max-height: 84px !important; }
   #initial-screen #ps-logo-container {
-    width: 166px !important; height: 166px !important; padding: 26px !important;
+    width: 140px !important; height: 140px !important;
+    min-width: 140px !important; min-height: 140px !important;
   }
-  #initial-screen #ps-logo { max-width: 112px !important; max-height: 112px !important; }
-  #initial-screen .compatibilityMessage {
-    grid-template-columns: minmax(0,1fr) !important;
-    width: min(620px, 92vw) !important;
+  #initial-screen #ps-logo {
+    width: 86px !important; height: 86px !important;
+    max-width: 86px !important; max-height: 86px !important;
   }
-  #initial-screen #choosejb-initial { width: min(620px, 92vw) !important; padding: 17px !important; }
-  #initial-screen #choosejb-initial > div { grid-template-columns: minmax(0,1fr) !important; }
-  #initial-screen #choosejb-initial label { min-height: 52px !important; }
 }
