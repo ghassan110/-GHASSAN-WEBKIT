@@ -297,14 +297,7 @@ function cleanUp() {
     exploitContainer.style.display = 'block';
     toggleVisibility(payloadsSection.id, 0);
     if (playButton) toggleVisibility(playButton.id, 0);
-    if (exploitStatusPanel) {
-      exploitStatusPanel.style.setProperty("width", "100%", "important");
-      exploitStatusPanel.style.setProperty("display", "flex", "important");
-    }
-  }
-  if (ui.exploitScreen) {
-    ui.exploitScreen.style.display = "flex";
-    ui.exploitScreen.scrollIntoView({ block: "start" });
+    if (exploitStatusPanel) exploitStatusPanel.style.setProperty("width", "100%", "important");
   }
 }
 
