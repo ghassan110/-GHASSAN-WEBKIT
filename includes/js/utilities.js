@@ -133,6 +133,24 @@ function jailbreakSuccess(statusMessage) {
     }
 }
 
+/**
+ * Return to the home screen after a failed exploit attempt.
+ * The existing autoJbRetry flow will show the configured countdown and retry.
+ */
+function jailbreakFailed(statusMessage) {
+    if (statusMessage) {
+        var stateEl = document.getElementById('state');
+        if (stateEl) stateEl.textContent = statusMessage;
+    }
+    var retryEnabled = storage.getBoolean('autoJbRetry', true);
+    if (!retryEnabled) return;
+
+    storage.session.set('autoJbRetry', true);
+    setTimeout(function () {
+        window.location.href = mainPage;
+    }, 1800);
+}
+
 function isLocalIP(ip) {
     if (ip === 'localhost' || ip === '::1' || ip === '::ffff:127.0.0.1') {
         return true;
