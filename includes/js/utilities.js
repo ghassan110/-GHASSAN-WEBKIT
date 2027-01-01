@@ -113,10 +113,6 @@ function jailbreakSuccess(statusMessage) {
 
     updateJbStats(0, 1);
 
-    if (getReloadAfterJbValue() && !isBinLoader) {
-        setTimeout(function () { window.location.href = mainPage; }, 5000);
-    }
-
     if (typeof ui !== 'undefined' && ui.exploitState) {
         ui.exploitState.textContent = statusMessage
             || (window.lang && window.lang.jailbreakSuccess)
@@ -126,6 +122,14 @@ function jailbreakSuccess(statusMessage) {
         if (stateEl && statusMessage) {
             stateEl.textContent = statusMessage;
         }
+    }
+
+    // After a successful HEN activation, return to the normal home screen.
+    // Keep binloader sessions on the current screen because they are not HEN activations.
+    if (!isBinLoader) {
+        setTimeout(function () {
+            window.location.href = mainPage;
+        }, 5000);
     }
 }
 
