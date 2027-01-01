@@ -1016,3 +1016,24 @@ body {
 #payloadsSection.hidden {
   display: none !important;
 }
+
+
+/* Correct exploit-screen HEN selector: selected option uses the gold dot. */
+#henSelection input[type="radio"][name="hen2"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  flex: 0 0 18px !important;
+  border: 2px solid #d8e0ec !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#henSelection input[type="radio"][name="hen2"]:checked {
+  border-color: #f5c542 !important;
+  background: radial-gradient(circle, #f5c542 0 45%, transparent 49%) !important;
+  box-shadow: 0 0 7px rgba(245,197,66,.55) !important;
+}
