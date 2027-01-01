@@ -1114,3 +1114,110 @@ body {
     padding: 14px !important;
   }
 }
+
+
+/* Reference-matched full-screen Exploit Status view.
+   Applied only while jailbreak() is running; the home screen and theme colors stay unchanged. */
+.mainContainer.gw-exploit-running {
+  position: relative !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.mainContainer.gw-exploit-running #initial-screen {
+  display: none !important;
+}
+#exploit-main-screen.gw-exploit-running {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 999 !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 14px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#exploit-main-screen.gw-exploit-running #exploitContainer {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+#exploit-main-screen.gw-exploit-running #exploit-status-panel {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 18px 22px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#exploit-main-screen.gw-exploit-running #exploit-status-panel > div:first-child {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin: 0 0 12px !important;
+}
+#exploit-main-screen.gw-exploit-running #DebugConsole {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 0 14px !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  overflow: auto !important;
+}
+#exploit-main-screen.gw-exploit-running #henSelection {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  gap: 10px !important;
+}
+#exploit-main-screen.gw-exploit-running #henSelection label {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+#exploit-main-screen.gw-exploit-running #exploitRun {
+  display: none !important;
+}
+#exploit-main-screen.gw-exploit-running #payloadsSection {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  #exploit-main-screen.gw-exploit-running { padding: 8px !important; }
+  #exploit-main-screen.gw-exploit-running #exploit-status-panel { padding: 12px !important; }
+  #exploit-main-screen.gw-exploit-running #DebugConsole { padding: 10px !important; }
+}
