@@ -99,7 +99,7 @@ var payloadsList = [
     specificFW: "4.73 - latest",
     category: "tools",
     src: payloadsPath + "ps4-websrv.bin",
-    needsPayloadLoader: true,
+    needsPayloadLoader: true
   },
   {
     id: "NpFakeSignin",
@@ -166,6 +166,26 @@ var payloadsList = [
     specificFW: "4.73 - latest",
     category: "tools",
     src: payloadsPath + "ps4-app2usb.bin"
+  },
+  {
+    id: "user-update-unblock",
+    name: "Unblock app patches modification",
+    author: "TheVorkMan",
+    description: "Unblocks app update patch modification. Can be used if other something had blocked updates for all or separate titles.",
+    specificFW: "4.73 - latest",
+    category: "tools",
+    src: payloadsPath + "user-update-unblock.bin",
+    requiresInternet: true
+  },
+  {
+    id: "user-update-block",
+    name: "Block app patches modification",
+    author: "TheVorkMan",
+    description: "Makes update patch modification for all apps impossible. Useful for blocking automatic app updates from PSN without setting NP enviroment.<br><strong>But makes any patch installation or removal impossible unless unblocked afterwards, including an installation through Package Installer!</strong>",
+    specificFW: "4.73 - latest",
+    category: "tools",
+    src: payloadsPath + "user-update-block.bin",
+    requiresInternet: true
   },
   {
     id: "Linux512mb",
@@ -264,6 +284,17 @@ var payloadsList = [
     requiresInternet: true
   },
   {
+    id: "ps4Kstuff",
+    name: "PS4-Kstuff",
+    author: "ItzJokerZz",
+    description: "A library and payload for enabling PS4-HEN's patches as a standalone.<br>Enables kernel crash log",
+    specificFW: "4.74 - latest",
+    category: "advanced",
+    src: payloadsPath + "ps4-kstuff.bin",
+    requiresPayloadServer: true,
+    requiresInternet: true
+  },
+  {
     id: "PUPDecrypt",
     name: "PUP Decrypt",
     author: "andy-man",
@@ -310,7 +341,8 @@ var payloadsList = [
     description: "Enabled hardware based UART without a kernel patch, persists though updates.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-permanent-uart.bin"
+    src: payloadsPath + "ps4-permanent-uart.bin",
+    requiresInternet: true
   },
   {
     id: "RIFRenamer",

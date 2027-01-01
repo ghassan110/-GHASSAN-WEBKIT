@@ -1,14 +1,9 @@
 CACHE MANIFEST
-# v7
-# Generated on 2026-12-28
+# v5
+# GHASSAN upstream revision dca53fd56be9fee76b3596b84f8184c4526b0ca9
+# Generated on 2026-12-31
 
 CACHE:
-../../../branding/ghassan-brand.css
-../../../branding/ghassan-premium.css
-../../../branding/ghassan-brand.js
-../../../branding/ghassan-webkit-logo.svg
-../../../branding/ghassan-favicon.svg
-../../../includes/css/colors/ps4.css
 ../../../
 ../../../index.html
 ../../../exploit.html
@@ -56,6 +51,7 @@ CACHE:
 ../../../includes/js/languages/vi-vn.js
 ../../../includes/js/languages/idn.js
 ../../../includes/js/languages/ja.js
+../../../includes/js/languages/fr.js
 ../../../includes/js/languages/pl.js
 ../../../includes/js/languages/sk.js
 ../../../includes/js/deliverPayload.js
@@ -70,7 +66,6 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
-../../../includes/payloads/Bins/ps4-permanent-uart.bin
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
@@ -134,6 +129,13 @@ CACHE:
 ../../../src/cssfontface/ps4/userland.js
 ../../../src/kpatches/800.bin
 ../../../src/kpatches//850.bin
+
+../../../branding/ghassan-brand.css
+../../../branding/ghassan-premium.css
+../../../branding/ghassan-brand.js
+../../../branding/ghassan-webkit-logo.svg
+../../../branding/ghassan-favicon.svg
+../../../includes/css/colors/ps4.css
 
 NETWORK:
 *
