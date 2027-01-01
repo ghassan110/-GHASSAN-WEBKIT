@@ -1037,3 +1037,10 @@ body {
   background: radial-gradient(circle, #f5c542 0 45%, transparent 49%) !important;
   box-shadow: 0 0 7px rgba(245,197,66,.55) !important;
 }
+
+
+/* Let WebKitty's native start -> exploit-screen transition hide the home screen.
+   The ID-level premium grid rule must not override the .hidden state. */
+#initial-screen.hidden {
+  display: none !important;
+}
