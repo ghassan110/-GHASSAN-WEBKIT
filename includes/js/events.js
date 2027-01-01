@@ -21,6 +21,13 @@ ui.mainContainer.addEventListener('scroll', function () {
 ui.exploitRunBtn.addEventListener('click', function () {
     if (user.blockJailbreak) return;
     user.blockJailbreak = true;
+
+    // Expand the exploit status console to the full viewport and remove
+    // the start control once the exploit has been launched.
+    var exploitScreen = document.getElementById('exploit-main-screen');
+    if (exploitScreen) exploitScreen.classList.add('gw-exploit-running');
+    if (ui.exploitRunBtn) ui.exploitRunBtn.style.display = 'none';
+
     chooseHEN();
     jailbreak();
 });
