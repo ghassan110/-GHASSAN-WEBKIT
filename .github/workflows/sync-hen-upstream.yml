@@ -65,10 +65,15 @@ jobs:
           for upstream_manifest in "$temp_dir"/includes/caches/manifest/*.manifest; do
             name="$(basename "$upstream_manifest")"
             target="includes/caches/manifest/$name"
-            custom_assets=""
-            if [ -f "$target" ]; then
-              custom_assets="$(grep -E '^\.\./\.\./\.\./branding/|^\.\./\.\./\.\./includes/css/colors/ps4\.css$' "$target" || true)"
-            fi
+            custom_assets="$(cat <<'ASSETS'
+          ../../../branding/ghassan-brand.css
+          ../../../branding/ghassan-premium.css
+          ../../../branding/ghassan-brand.js
+          ../../../branding/ghassan-webkit-logo.svg
+          ../../../branding/ghassan-favicon.svg
+          ../../../includes/css/colors/ps4.css
+          ASSETS
+          )"
 
             cp "$upstream_manifest" "$target"
             if [ -n "$custom_assets" ]; then
