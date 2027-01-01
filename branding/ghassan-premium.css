@@ -1221,3 +1221,24 @@ body {
   #exploit-main-screen.gw-exploit-running #exploit-status-panel { padding: 12px !important; }
   #exploit-main-screen.gw-exploit-running #DebugConsole { padding: 10px !important; }
 }
+
+
+/* Keep the three HEN choices on one horizontal row in the full-screen exploit view. */
+#exploit-main-screen.gw-exploit-running #henSelection {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+#exploit-main-screen.gw-exploit-running #henSelection label {
+  display: flex !important;
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
