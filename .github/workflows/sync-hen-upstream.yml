@@ -1,19 +1,19 @@
-name: Sync HEN payloads from ArabPixel
+name: Sync WebKitty functional updates
 
 on:
   schedule:
-    - cron: "23 3 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync-hen-upstream
+  group: sync-webkitty-upstream
   cancel-in-progress: false
 
 jobs:
-  sync-hen:
+  sync-functional:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout GHASSAN WEBKIT
@@ -21,37 +21,99 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch original ArabPixel repository
+      - name: Fetch original ArabPixel WebKitty
         run: |
           git remote add upstream https://github.com/ArabPixel/WebKitty.git
           git fetch --no-tags upstream main
+          echo "UPSTREAM_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
 
-      - name: Copy only HEN files from upstream
+      - name: Sync payloads, HEN catalog, exploit sources and cache manifests
         shell: bash
         run: |
           set -euo pipefail
           temp_dir="$(mktemp -d)"
-          git archive FETCH_HEAD includes/js/HENs.js includes/payloads/HEN | tar -x -C "$temp_dir"
+          trap 'rm -rf "$temp_dir"' EXIT
 
-          test -s "$temp_dir/includes/js/HENs.js"
-          test -d "$temp_dir/includes/payloads/HEN"
+          git archive FETCH_HEAD \
+            includes/js/HENs.js \
+            includes/js/payloadsList.js \
+            includes/js/languages \
+            includes/payloads \
+            includes/caches/manifest \
+            src | tar -x -C "$temp_dir"
 
+          # Dynamic HEN list and the upstream payload catalog (new tools appear here).
           cp "$temp_dir/includes/js/HENs.js" includes/js/HENs.js
-          mkdir -p includes/payloads/HEN
-          rsync -a --delete "$temp_dir/includes/payloads/HEN/" includes/payloads/HEN/
+          cp "$temp_dir/includes/js/payloadsList.js" includes/js/payloadsList.js
 
-          rm -rf "$temp_dir"
+          # Sync all payload binaries and installers, including new HEN releases.
+          mkdir -p includes/payloads
+          rsync -a --delete "$temp_dir/includes/payloads/" includes/payloads/
 
-      - name: Commit HEN updates only
+          # Sync exploit implementation files and new exploit assets.
+          # Keep the locally customized EXPLO main.js, which contains GHASSAN's
+          # status/progress integration, so upstream sync cannot erase it.
+          rsync -a --exclude='exlpo/main.js' "$temp_dir/src/" src/
+
+          # New and updated upstream translations are functional content, not theme styling.
+          mkdir -p includes/js/languages
+          rsync -a "$temp_dir/includes/js/languages/" includes/js/languages/
+
+          # Bring upstream firmware/cache manifests forward while retaining GHASSAN
+          # branding assets in their CACHE section.
+          mkdir -p includes/caches/manifest
+          for upstream_manifest in "$temp_dir"/includes/caches/manifest/*.manifest; do
+            name="$(basename "$upstream_manifest")"
+            target="includes/caches/manifest/$name"
+            custom_assets=""
+            if [ -f "$target" ]; then
+              custom_assets="$(grep -E '^\.\./\.\./\.\./branding/|^\.\./\.\./\.\./includes/css/colors/ps4\.css$' "$target" || true)"
+            fi
+
+            cp "$upstream_manifest" "$target"
+            if [ -n "$custom_assets" ]; then
+              awk -v assets="$custom_assets" '
+                /^NETWORK:/ {
+                  print assets
+                  print ""
+                }
+                { print }
+              ' "$target" > "$target.tmp"
+              mv "$target.tmp" "$target"
+            fi
+
+            # Force AppCache to notice a new upstream revision without changing the theme.
+            sed -i "2a# GHASSAN upstream revision $UPSTREAM_SHA" "$target"
+
+            # The payload cache manifest should include every currently synced payload file.
+            if [ "$name" = "cachePayloads.manifest" ]; then
+              while IFS= read -r file; do
+                relative="${file#includes/}"
+                entry="../../../includes/$relative"
+                if ! grep -Fqx "$entry" "$target"; then
+                  sed -i "/^NETWORK:/i $entry" "$target"
+                fi
+              done < <(find includes/payloads -type f | sort)
+            fi
+          done
+
+      - name: Commit functional updates only
         run: |
           set -euo pipefail
-          git add -- includes/js/HENs.js includes/payloads/HEN/
+          git add -- \
+            includes/js/HENs.js \
+            includes/js/payloadsList.js \
+            includes/js/languages/ \
+            includes/payloads/ \
+            includes/caches/manifest/ \
+            src/
+
           if git diff --cached --quiet; then
-            echo "HEN files are already up to date."
+            echo "No upstream functional updates."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: sync HEN payloads from ArabPixel"
+          git commit -m "chore: sync functional updates from ArabPixel WebKitty"
           git push origin HEAD:main
