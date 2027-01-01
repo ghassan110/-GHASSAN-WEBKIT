@@ -3,6 +3,12 @@
 async function jailbreak() {
   if (!isPS4Console() && !devMode) return;
 
+  // Always enter the full-screen Exploit Status view, including automatic retries.
+  // This keeps the home screen untouched until the exploit is actually launched.
+  if (ui && ui.mainContainer) ui.mainContainer.classList.add('gw-exploit-running');
+  if (ui && ui.exploitScreen) ui.exploitScreen.classList.add('gw-exploit-running');
+  if (ui && ui.exploitRunBtn) ui.exploitRunBtn.style.display = 'none';
+
   // clear terminal
   ui.consoleElement.textContent = '';
   // stop counter
