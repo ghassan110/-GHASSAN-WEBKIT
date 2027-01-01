@@ -1044,3 +1044,73 @@ body {
 #initial-screen.hidden {
   display: none !important;
 }
+
+
+/* Full-screen exploit console after the user starts the exploit.
+   Scoped to the exploit-running state; the home screen remains untouched. */
+#exploit-main-screen.gw-exploit-running {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 60 !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: clamp(14px, 2.2vw, 30px) !important;
+  overflow: auto !important;
+}
+#exploit-main-screen.gw-exploit-running #exploitContainer {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+#exploit-main-screen.gw-exploit-running #exploit-status-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: clamp(18px, 2.4vw, 34px) !important;
+  overflow: hidden !important;
+}
+#exploit-main-screen.gw-exploit-running #DebugConsole {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  margin-bottom: 18px !important;
+  overflow: auto !important;
+}
+#exploit-main-screen.gw-exploit-running #henSelection {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+}
+#exploit-main-screen.gw-exploit-running #exploitRun {
+  display: none !important;
+}
+#exploit-main-screen.gw-exploit-running #payloadsSection {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  #exploit-main-screen.gw-exploit-running {
+    padding: 10px !important;
+  }
+  #exploit-main-screen.gw-exploit-running #exploit-status-panel {
+    padding: 14px !important;
+  }
+}
