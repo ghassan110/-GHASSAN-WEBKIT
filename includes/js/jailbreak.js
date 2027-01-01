@@ -85,6 +85,7 @@ async function badHoistJailbreak() {
   if (window.entrypoint672_result < 1) {
     log("An error occured during Bad Hoist Entrypoint\nReload and try again.", "orange");
     storage.session.remove('jailbreakNow');
+    jailbreakFailed();
     return;
   } else {
     log("Bad Hoist Entrypoint succeeded");
@@ -93,6 +94,7 @@ async function badHoistJailbreak() {
   if (window.exploitsetup672_result < 1) {
     log("An error occured during Exploit Setup\nPlease refresh page and run again...", "red");
     storage.session.remove('jailbreakNow');
+    jailbreakFailed();
     return;
   } else {
     log("Exploit Setup complete\n");
@@ -148,6 +150,7 @@ async function badHoistJailbreak() {
   } else {
     log("\nAn error occured during Kernel Exploit\nPlease restart console and try again...", "red");
     storage.session.remove('jailbreakNow');
+    jailbreakFailed();
   }
 }
 
@@ -172,6 +175,7 @@ async function slopKit() {
     }
   } catch (error) {
     log(error, "red");
+    jailbreakFailed();
   }
 }
 
@@ -181,6 +185,7 @@ async function relapseJailbreak() {
     await getScript("src/relapse/jb.js?v=10", true, devMode);
   } catch (error) {
     log(error, "red");
+    jailbreakFailed();
   }
 }
 
@@ -190,6 +195,7 @@ async function slopkitAfterglow() {
     await getScript("src/slopkit-afterglow/jb.js", true, devMode);
   } catch (error) {
     log(error, "red");
+    jailbreakFailed();
   }
 }
 
@@ -200,6 +206,7 @@ async function bpfDoubleFree() {
     loadBpfDoubleFree();
   } catch (error) {
     log(error, "red");
+    jailbreakFailed();
   }
 }
 
@@ -209,6 +216,7 @@ async function wobkot() {
     await getScript("src/wobkot/main.js", false, devMode);
   } catch (error) {
     log(error, "red");
+    jailbreakFailed();
   }
 }
 
@@ -219,6 +227,7 @@ async function slopkitBackpool() {
     await getScript("src/slopkit-blackpool/js/jb.js", true, devMode);
   } catch (error) {
     log(error, "red");
+    jailbreakFailed();
   }
 }
 
@@ -230,6 +239,7 @@ async function exlpo() {
      run();
   } catch (error) {
     log(error, "red");
+    jailbreakFailed();
   }
 }
 
